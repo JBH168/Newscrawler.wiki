@@ -10,20 +10,20 @@ It's goal is to download news-article (and only news-article) multiple sites giv
  * scrapy.cfg
  * __newscrawler/__
 
-   - \_\_init\_\_.py
-   - [config.py](file_newscrawler_config.md)
-   - items.py
-   - pipelines.py
-   - settings.py
-   - __spiders/__
+     - \_\_init\_\_.py
+     - [config.py](file_newscrawler_config.md)
+     - items.py
+     - pipelines.py
+     - settings.py
+     - __spiders/__
 
-     * SitemapCrawler.py
-     * \_\_init\_\_.py
-     * crawler.py
-     * download.py
-     * heuristics.py
-     * input.py
-     * output.py
+         * SitemapCrawler.py
+         * \_\_init\_\_.py
+         * crawler.py
+         * download.py
+         * heuristics.py
+         * input.py
+         * output.py
 
 ## Logging
 
