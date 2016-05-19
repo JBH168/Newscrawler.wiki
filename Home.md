@@ -57,6 +57,12 @@ So basically a JSON-object containing an Array named "base_urls" containing obje
 
 After you set up your sites, you should take a look in the configuration-file, `./newscrawler.cfg`. Any further options should be documented there.
 
+Afterwards you can run by executing `initial.py`:
+
+```
+$ python2.7 inital.py
+```
+
 ## Logging
 
 Currently everything will be logged to stdout.
