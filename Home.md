@@ -25,6 +25,38 @@ It's goal is to download news-article (and only news-article) multiple sites giv
          * input.py
          * output.py
 
+## Basic setup & dependencies
+
+You need to install scrapy as an dependency (needs sudo):
+
+```
+$ pip install scrapy
+```
+
+Next clone the repository and switch into the directory:
+
+```
+$ git clone https://bitbucket.org/sciplore/ccolon_newscrawler.git
+$ cd ccolon_newscrawler/newscrawler
+```
+
+Now setup the input-urls in the file `./input_data.json`.
+
+It has to follow this format:
+
+```json
+{
+    "base_urls" : [
+        { "url": "http://examp.le" },
+        { "url": "http://subdomain.examp.le" }
+    ]
+}
+```
+
+So basically a JSON-object containing an Array named "base_urls" containing objects where each of these objects contain a String named "url" which is the base-url of the site.
+
+After you set up your sites, you should take a look in the configuration-file, `./newscrawler.cfg`. Any further options should be documented there.
+
 ## Logging
 
 Currently everything will be logged to stdout.
