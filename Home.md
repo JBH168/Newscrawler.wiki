@@ -87,3 +87,5 @@ class Test(object):
     self.log.error("Error-Message")
     self.log.critical("Critical-Message")
 ```
+
+[Rejected Ideas](Rejected_Ideas)
