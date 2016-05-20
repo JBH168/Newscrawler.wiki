@@ -88,4 +88,4 @@ class Test(object):
     self.log.critical("Critical-Message")
 ```
 
-[Rejected Ideas](Rejected_Ideas)
+# [Rejected Ideas](Rejected_Ideas)
