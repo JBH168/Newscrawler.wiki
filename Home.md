@@ -60,7 +60,7 @@ After you set up your sites, you should take a look in the configuration-file, `
 Afterwards you can run by executing `initial.py`:
 
 ```
-$ python2.7 inital.py
+$ python2.7 initial.py
 ```
 
 ## Logging
