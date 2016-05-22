@@ -146,3 +146,9 @@ json.load_json("../test.json");
 
 Get all urls mentioned in the "base_url > url"-section of the file as an array.
 Returns them as a list.
+
+```python
+print(json.get_url_array())
+
+# Prints something like [u"http://examp.le", u"http://te.st"]
+```
