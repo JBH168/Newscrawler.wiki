@@ -11,16 +11,16 @@ The advantages with this solution include a smaller and more easily transferable
 The database consists of the following attributes and corresponding data types:
 
 
-* id : unsigned int
-* localPath : varchar(255)		*(link to HTML code in file system)*
-* modifiedDate : datetime		*(upload or modification date of article)*
-* downloadDate : datetime		*(datetime of storage in DB / file system)*
-* sourceDomain : varchar(255)
-* url : varchar (2000)
-* hashedName : varchar(32)		*(for the file name)*
-* title : varchar(255)                  *(title of news article)*
-* version : unsigned smallint           *(for the distinction of different downloads)*
-* ancestor : unsigned int		*(id of ancestor version)*
-* descendant : unsigned int		*(id of descendant version)*
+* `id : unsigned int`
+* `localPath : varchar(255)`		*(link to HTML code in file system)*
+* `modifiedDate : datetime`             *(upload or modification date of article)*
+* `downloadDate : datetime`		*(datetime of storage in DB / file system)*
+* `sourceDomain : varchar(255)`
+* `url : varchar (2000)`
+* `hashedName : varchar(32)`		*(for the file name)*
+* `title : varchar(255)`                *(title of news article)*
+* `version : unsigned smallint`         *(for the distinction of different downloads)*
+* `ancestor : unsigned int`		*(id of ancestor version)*
+* `descendant : unsigned int`		*(id of descendant version)*
 
 
