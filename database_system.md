@@ -1,1 +1,8 @@
-fdf
+# Database System
+
+We use MySQL for the storage of meta information about the news article. The HTML code of the article itself is saved in a separate file system on the server/computer where the crawler will reside. 
+
+The MySQL database consists of *Number of tables / in process*, which is used to quickly process the potentially thousands of article entries. An attribute of the table is the absolute file path within the local filesystem of the form */crawler/<website>/<datetime>/<article.htlm / in process*. 
+
+The advantages with this solution  include a smaller and more easily transferable database, direct access to the raw HTML files, and the option to compress files which are no  longer needed. 
+
