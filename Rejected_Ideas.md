@@ -19,7 +19,7 @@ First there was the idea of Json Files for the storage of meta information and t
 * difficult migration of data set
 * performance problems e. g. by handling of many blobs
 
-**After weighing up we decide us to use DBMS. In general, DBMS are not suitable for the storage of (huge) HTML files. We solve this problem by using a DBMS for the storage of meta-information and a separate file system for saving the HTML code. An attribute of the database table contains a path description of the according HTML code on the server/ computer.**
+**After weighing up we decide us to use DBMS. In general, DBMS are not suitable for the storage of (huge) HTML files. We solve this problem by using a DBMS for the storage of meta-information and a separate file system for saving the HTML code (more about see "Implementation of DBMS - third point). An attribute of the database table contains a path description of the according HTML file on the server/ computer.**
 
 
 ## Implementation of DBMS
@@ -27,12 +27,12 @@ First there was the idea of Json Files for the storage of meta information and t
 We had different ideas about the implementation of the DBMS: 1) Pure MySQL, 2) Lucene and 3) MySQL for the storage of meta information and File System for saving the HTML files. In the following the three solutions and the according (dis)advantages are described.
 
 
-### 1.) Pure MySQL
+### 1) Pure MySQL
 
 For this solution we would create two tables "Meta" and "Data". The Meta table would store all of the necessary information for the crawling and comparison processes. The Data table would store the raw HTML files, as well as a reference ID for easy access. 
 The advantage of splitting the two tables, is that we would be able to bring more Meta table entries into main memory at a time,  without having to unnecessarily load the much larger HTML files for each query. The HTML files could then be extracted from the database at any time with a simple query. The main disadvantage with this storage solution, is that we would be required to use a large data type to store the HTML files, and thus would create a very large database.
 
-### 2.) Lucene
+### 2) Lucene
 
 Lucene, as well as ElasticSearch, are great query engines for parsing through text data, and they also natively include text compression for space savings. Unfortunately, no one in the team has any experience with either of these options, so we would need to invest a fair amount of time learning how to manipulate and correctly administer either system. 
 Additionally, our plans do not necessitate large amounts of text parsing once the HTML files have been added to the storage system. The current implementation parses all necessary meta-data prior to storage.
@@ -42,4 +42,4 @@ Additionally, our plans do not necessitate large amounts of text parsing once th
 This storage solution would be a combination of MySQL and local file storage on the server/ computer where the crawler will reside. The MySQL database would consist of, at the moment, one table "MetaData", which would be used to quickly process the potentially thousands of article entries. An attribute of the table would be an absolute file path within the local filesystem. 
 The advantages with this solution include a smaller and more easily transferable database, direct access to the raw HTML files, and the option to compress files which are no longer needed. Our familiarity with and the bountiful documentation for MySQL will accelerate current development, as well as future additions to the crawler. The primary disadvantage would be the lack of transaction control, such as with a database, when manually working with the HTML files.
 
-
+**After weighing up we decide for the third solution.**
