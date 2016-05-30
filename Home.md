@@ -26,27 +26,27 @@ Classes should only rely on classes which are stored in the same or child-direct
  * `scrapy.cfg` (Scrapys unextended configuration)
  * `newscrawler/`
 
-   * `__init__.py` (*empty* \[1\])
-   * [`config.py`](file_newscrawler_config) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
-   * `helper.py` (Helper class, containing objects of classes in helper\_classes\/ for passing to the crawler-spiders)
-   * `crawler/` (containing mostly basic crawler-logic and scrapy-functionality)
-
-     * `__init__.py` (*empty* \[1\])
-     * `items.py` (Scrapys items-functionality, not implemented)
-     * `pipelines.py` (Scrapys pipelines-functionality, not implemented)
-     * `setting.py` (Scrapys projects-settings file)
-     * `spiders/` (The basic crawlers)
+    * `__init__.py` (*empty* \[1\])
+    * [`config.py`](file_newscrawler_config) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
+    * `helper.py` (Helper class, containing objects of classes in helper\_classes\/ for passing to the crawler-spiders)
+    * `crawler/` (containing mostly basic crawler-logic and scrapy-functionality)
 
         * `__init__.py` (*empty* \[1\])
-        * `Crawler.py` (*normal* href-following crawler)
-        * `SitemapCrawler.py` (crawler reading the sitemaps via robots.txt)
+        * `items.py` (Scrapys items-functionality, not implemented)
+        * `pipelines.py` (Scrapys pipelines-functionality, not implemented)
+        * `setting.py` (Scrapys projects-settings file)
+        * `spiders/` (The basic crawlers)
 
-   * `helper_classes/`
+            * `__init__.py` (*empty* \[1\])
+            * `Crawler.py` (*normal* href-following crawler)
+            * `SitemapCrawler.py` (crawler reading the sitemaps via robots.txt)
 
-     * `__init__.py` (*empty* \[1\])
-     * `download.py` (Basic downloading functionality)
-     * `heuristics.py` (Article-recognisation heuristics)
-     * `url_extractor.py` (URL-Extraction-helper)
+    * `helper_classes/`
+
+        * `__init__.py` (*empty* \[1\])
+        * `download.py` (Basic downloading functionality)
+        * `heuristics.py` (Article-recognisation heuristics)
+        * `url_extractor.py` (URL-Extraction-helper)
 
 ## Basic setup & dependencies
 
