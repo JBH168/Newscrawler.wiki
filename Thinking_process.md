@@ -7,6 +7,7 @@ Why did we decide for or against one or another option?
 ## First decision: Crawling Framework
 We decided to use scrapy as our crawling framework, because it fits the project's needs in terms of
 * flexibility
+
 * cross-platform-support
 * documentation
 * long-term-support
