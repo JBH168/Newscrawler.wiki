@@ -20,6 +20,7 @@ Classes should only rely on classes which are stored in the same or child-direct
  * `.gitignore`
  * `README.md`
  * `initial.py` (the initial starting-script)
+ * [`init-db.sql`](database_system) (Basic DB setup file)
  * `input_data.json` (the input file containing the crawling-urls)
  * `newscrawler.cfg` (e.g. MySQL & file-path configuration)
  * `scrapy.cfg` (Scrapys unextended configuration)
