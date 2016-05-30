@@ -56,4 +56,4 @@ Additionally, our plans do not necessitate large amounts of text parsing once th
 This storage solution would be a combination of MySQL and local file storage on the server/ computer where the crawler will reside. The MySQL database would consist of, at the moment, one table "MetaData", which would be used to quickly process the potentially thousands of article entries. An attribute of the table would be an absolute file path within the local filesystem. 
 The advantages with this solution include a smaller and more easily transferable database, direct access to the raw HTML files, and the option to compress files which are no longer needed. Our familiarity with and the bountiful documentation for MySQL will accelerate current development, as well as future additions to the crawler. The primary disadvantage would be the lack of transaction control, such as with a database, when manually working with the HTML files.
 
-**After weighing up we decide for the third solution.**
+**After weighing up we decide for the third solution. This solution is especially useful for the longterm storage of huge HTML files.**
