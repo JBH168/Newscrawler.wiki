@@ -8,7 +8,7 @@ It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
 
 ## Notes, Links & Classes
 
- * [Rejected Ideas](Rejected_Ideas)
+ * [Thinking Process](Thinking_process)
  * [Logging](Logging)
  * [Database System](database_system)
 
