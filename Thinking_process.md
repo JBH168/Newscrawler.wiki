@@ -1,6 +1,15 @@
-# Rejected Ideas
+# Thinking Process
 
-## Database System versus Json Files (Output)
+## Introduction
+
+This document aims to visualize the project's thinking process:
+Why did we decide for or against one or another option?
+
+## First decision: Crawling Framework
+
+## Second decision: Heuristics for detection of articles
+
+## Third decision: Output system
 
 First there was the idea of Json Files for the storage of meta information and the HTML code of the news article. But this solution implicates many problems like the processing of meta information. Following the thought about implementing a database system (DBMS) instead. Below some collected advantages and disadvantages of using a DBMS are listed.
 
