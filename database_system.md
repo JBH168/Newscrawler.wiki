@@ -28,16 +28,16 @@ The database consists of the following attributes and corresponding data types:
 Below a preliminary sketch of the DB implementation (a single row of the CurrentVersion-table).
 
 ```
-**id:** 1234
-**localPath:** (in process)
-**modifiedDate:** 2016-06-01 10:40:00
-**downloadDate:** 2016-06-01 12:55:00
-**sourceDomain:** http://www.zeit.de/index
-**url:** http://www.zeit.de/politik/deutschland/2016-05/polizei-offene-haftbefehle-politisch-motivierte-taten
-**hashedName:** (in process)
-**title:** 280 Tage auf der Flucht
-**version:** 3
-**ancestor:** 1215
-**descendant:** null
+id: 1234
+localPath: (in process)
+modifiedDate: 2016-06-01 10:40:00
+downloadDate: 2016-06-01 12:55:00
+sourceDomain: http://www.zeit.de/index
+url: http://www.zeit.de/politik/deutschland/2016-05/polizei-offene-haftbefehle-politisch-motivierte-taten
+hashedName: (in process)
+title: 280 Tage auf der Flucht
+version: 3
+ancestor: 1215
+descendant: null
 ```
 
