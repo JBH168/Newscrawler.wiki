@@ -1,10 +1,12 @@
 # Database System
 
-We use MySQL for the storage of meta information about the news article. The HTML file of the article itself is saved in a separate file system on the server/ computer where the crawler will reside. 
-
-The MySQL database consists of *(Number of tables / in process)*, which is used to quickly process the potentially thousands of article entries. An attribute of the table is the absolute file path within the local filesystem of the form *(/crawler/<website>/<datetime>/<article.htlm / in process)*. 
+We use MySQL for the storage of meta information about the news article. The HTML file of the article itself is saved in a separate file system on the server/ computer where the crawler will reside. An attribute of the table is the absolute file path within the local filesystem of the form *(/crawler/<website>/<datetime>/<article.htlm / in process)*. 
 
 The advantages with this solution include a smaller and more easily transferable database, direct access to the raw HTML files, and the option to compress files which are no longer needed. 
+
+The MySQL database consists of two tables "CurrentVersion" and "ArchiveVersion". "CurrentVersion" is a duplicate of the table "ArchiveVersion". 
+In the table "CurrentVersion" only the latest articles are saved. The other table consists of all old versions, respectively with the according meta-information. During a further crawling, the topically crawled articles are stored in the CurrentVersion-table. The relevant old version of the crawled article (after comparison of URL) - that is in the CurrentVersion-table until then - is shifted to the ArchiveVersion-table. With the attributes "ancestor" and "descendant" a connection between the different versions is created.
+Subsequently all current versions of the news articles reside in the CurrentVersion-table - all old versions in the ArchiveVersion-table. Thus a direct access to all current versions without browsing a huge table with all articles is possible.  
 
 ## Meta information
 
