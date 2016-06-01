@@ -25,6 +25,18 @@ The database consists of the following attributes and corresponding data types:
 * `ancestor : unsigned int`		*(id of ancestor version)*
 * `descendant : unsigned int`		*(id of descendant version)*
 
-Below a preliminary sketch of the DB implementation.
+Below a preliminary sketch of the DB implementation (a single row of the CurrentVersion-table).
 
+`**id:** 1234
+**localPath:** (in process)
+**modifiedDate:** 2016-06-01 10:40
+**downloadDate:** 2016-06-01 12:55
+**sourceDomain:** http://www.zeit.de/index
+**url:** http://www.zeit.de/politik/deutschland/2016-05/polizei-offene-haftbefehle-politisch-motivierte-taten
+**hashedName:** (in process)
+**title:** 280 Tage auf der Flucht
+**version:** 3
+**ancestor:** 1215
+**descendant:** null
+`
 
