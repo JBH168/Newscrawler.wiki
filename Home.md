@@ -1,4 +1,4 @@
-# CColon-Webrawler
+# CColon-Webcrawler
 
 CColon Wecrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
 
