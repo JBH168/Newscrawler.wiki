@@ -29,7 +29,7 @@ Below a preliminary sketch of the DB implementation (a single row of the Current
 
 ```
 id: 1234
-localPath: (in process)
+localPath: (in process; presumably: /2016/06/01/polizei-offene-haftbefehle-pol.0b4eda368d6c23058aa4f32c596867.html)
 modifiedDate: 2016-06-01 10:40:00
 downloadDate: 2016-06-01 12:55:00
 sourceDomain: http://www.zeit.de/index
