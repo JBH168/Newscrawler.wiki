@@ -53,7 +53,13 @@ Additionally, our plans do not necessitate large amounts of text parsing once th
 
 ### 3) MySQL for the storage of meta information and File System for saving the HTML files
 
-This storage solution would be a combination of MySQL and local file storage on the server/ computer where the crawler will reside. The MySQL database would consist of, at the moment, one table "MetaData", which would be used to quickly process the potentially thousands of article entries. An attribute of the table would be an absolute file path within the local filesystem. 
+This storage solution would be a combination of MySQL and local file storage on the server/ computer where the crawler will reside.  
 The advantages with this solution include a smaller and more easily transferable database, direct access to the raw HTML files, and the option to compress files which are no longer needed. Our familiarity with and the bountiful documentation for MySQL will accelerate current development, as well as future additions to the crawler. The primary disadvantage would be the lack of transaction control, such as with a database, when manually working with the HTML files.
 
-**After weighing up we decide for the third solution. This solution is especially useful for the longterm storage of huge HTML files.**
+There have been two ideas about implementing the third solution. First, we would implement a single table with all meta-information and all versions of articles. But in real, only the current version of the articles is interesting for a further processing of the articles (article-extraction). Thus, a direct access to all topical articles would be great! In the "one-table-for-all-information"-version you have to search the whole table with all articles (descendant == null) for this. That is costly. 
+So, we had a further idea about implementing of the DB: 
+
+
+
+
+**After weighing up we decide for the third solution with two tables "CurrentVersion" and "ArchiveVersion". This solution is especially useful for the longterm storage of huge HTML files and the processing of the HTML files of all current versions of articles.**
