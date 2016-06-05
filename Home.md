@@ -60,6 +60,11 @@ You need to install scrapy as an dependency (needs sudo):
 $ pip install scrapy
 ```
 
+The mysql.connector is a dependency of the DatabaseStorage pipeline (needs sudo):
+```
+$ apt-get install python-mysql.connector
+```
+
 Next clone the repository and switch into the directory:
 
 ```
