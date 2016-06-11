@@ -19,7 +19,6 @@ The database consists of the following attributes and corresponding data types:
 * `downloadDate : datetime`		*(datetime of storage in DB / file system)*
 * `sourceDomain : varchar(255)`
 * `url : varchar (2000)`
-* `hashedName : varchar(32)`		*(for the file name)*
 * `title : varchar(255)`                *(title of news article)*
 * `version : unsigned smallint`         *(for the distinction of different downloads - you can directly see, how many versions of this article are downloaded before; direct access to a certain version)*
 * `ancestor : unsigned int`		*(id of ancestor version)*
