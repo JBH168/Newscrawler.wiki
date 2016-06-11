@@ -97,6 +97,8 @@ So basically a JSON-object containing an Array named "base_urls" containing obje
 
 After you set up your sites, you should take a look in the configuration-file, `./newscrawler.cfg`. There you have to set the correct values in the `[Database]`-Section for allowing the crawler to connect to the database.
 
+**For further documentation on configuring the crawler [check out this site](Configuration).**
+
 Afterwards you can run by executing `initial.py`:
 
 ```
