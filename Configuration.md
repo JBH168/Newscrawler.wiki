@@ -21,3 +21,231 @@ So if the JSON-filepath needs to be changed, the config-file needs to contain so
 [Files]
 URLInput = ../../another_input_data.json
 ```
+
+# The configuration-files
+
+As mentioned before, the newscrawler needs two configuration-files, by default called `newscrawler.cfg` and `input_data.json`, both located in the root-dir.
+
+## `newscrawler.cfg`
+
+The newscrawler-file contains the configuration for crawler-specific settings, default settings for all sites, database configuration, scrapy-configuration.
+
+It's parsed by the [ConfigParser-Module](https://docs.python.org/2/library/configparser.html) provided by default by python.
+
+The basic design of it is
+
+```
+[section_name]
+
+option_name = value
+```
+
+*Options in different sections are different options!*
+All values are parsed by [ast.literal_eval](https://docs.python.org/2/library/ast.html#ast.literal_eval). So if options have to be special data-types (array, dict, bool) they have to be submitted in correct python-syntax.
+
+Examples:
+
+```python
+[test_section]
+
+# Booleans
+# (bools in python have to be uppercase first)
+bool_string = true # This would become a string, because it is not uc-first.
+bool_bool = True   # This would become a bool with value True.
+
+# Dicts
+dict_string = {"test_1" : True, "test_2" : true} # This would become a string, because of an ValueError: Malformed String. The reason is that test_2s true is written wrong.
+dict_dict = {"test_1" : True, "test_2" : 1.1}    # This would become a dict where test_1 is bool (True) and test_2 is float (1.1)
+
+# Strings
+string_bool = True          # This would become a bool.
+string_string = true        # This would become a string.
+string_string_True = "True" # This would become a string as well. The quotation-marks will be stripped.
+
+```
+
+
+### `[General]`-Section
+
+The general-section provides some general settings, not bound to a specific part of the newscrawler.
+
+#### `logformat` (string)
+
+The logformat-options sets the formatting of the logging-system of the crawler.
+It's a string which may contain [these LogRecord interpolation attributes](https://docs.python.org/2/library/logging.html#logrecord-attributes).
+
+Default: `logformat = [%(name)s:%(lineno)d|%(levelname)s] %(message)s`
+
+*It is planned, that the newscrawler uses the scrapy-logging instead of its own one, so this option may move to the Scrapy-section soon*
+
+#### `loglevel` (string)
+
+This section sets the log-level of the crawler.
+Lower levels will output higher errors as well.
+
+| Name     | Level |
+|----------|-------|
+| CRITICAL |    50 |
+| ERROR    |    40 |
+| WARNING  |    30 |
+| INFO     |    20 |
+| DEBUG    |    10 |
+| NOTSET   |     0 |
+
+Default: `loglevel = DEBUG`
+
+*It is planned, that the newscrawler uses the scrapy-logging instead of its own one, so this option may move to the Scrapy-section soon.*
+
+#### `RelativeToInitial` (bool)
+
+This option decides where the data-dir and other files are located / should be created.
+
+If these should be located relative to the initial.py this option should be True, otherwise it will be located relative to the configuration-file.
+
+Default: `RelativeToInitial = True`
+
+
+### `[Crawler]`-section
+
+The crawler section provides the default-settings for all sites.
+These settings can often be overwritten per site in the `input_data.json`.
+For further information check the documentation of the `input_data.json` below this chapter on this site.
+
+#### `SavePath` (string)
+
+The savepath of the files which will be downloaded. The save-path provides many the following interpolation options:
+
+| Interpolation-String            | Meaning                                                                                                                                                                                                                                                                                                                                                              |
+|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `%time_downloaded(<code>)`      | Current time at download. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                                 |
+| `%time_execution(<code>)`       | The time, when the crawler-execution was started. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                |
+| `%timestamp_download`           | Current time at download (unix-timestamp).                                                                                                                                                                                                                                                                                                                           |
+| `%timestamp_execution`          | The time, when the crawler-execution was started (unix-timestamp).                                                                                                                                                                                                                                                                                                   |
+| `%domain`                       | The domain of the crawled file not containing any subdomains (not including www as well)                                                                                                                                                                                                                                                                             |
+| `%md5_domain(<size>)`           | First `<size>` chars of md5 hash of %domain.                                                                                                                                                                                                                                                                                                                           |
+| `%full_domain`                  | The domain including subdomains.                                                                                                                                                                                                                                                                                                                                     |
+| `%url_directory_string(<size>)` | The first `<size>` chars of the directories on the server (e.g. `http://panamapapers.sueddeutsche.de/articles/56f2c00da1bb8d3c3495aa0a/` would evaluate to `articles_56f2c00da1bb8d3c3495aa0a`, but stripped to `<size>` chars), no filename                                                                                                                             |
+| `%url_file_name(<size>)`        | First `<size>` chars of the file name (without type) on the server (e.g. `http://www.spiegel.de/wirtschaft/soziales/ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466.html` would evaluate to `ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466`, stripped to <size> chars). No filenames (indexes) will evaluate to index. |
+| `%md5_url_file_name(<size>)`    | First `<size>` chars of md5 hash of %url_file_name.                                                                                                                                                                                                                                                                                                                    |
+| `%max_url_file_name`            | First x chars of %url_file_name, so the entire savepath has a length of the max possible length for a windows file system (260 characters - 1 `<NUL>`).                                                                                                                                                                                                                |
+
+Default: `./data/%time_execution(%Y)/%time_execution(%m)/%time_execution(%d)/%domain/%max_url_file_name.html`
+
+#### `Sitemap` (boolean)
+
+By default use the sitemap-crawler on the sites and not the recursive crawler.
+
+Default: `Sitemap = True`
+
+#### `RecursiveSitemap` (boolean)
+
+*This will only be checked if* `Sitemap = True`.
+Mix recursive crawling and sitemap crawling.
+
+Default: `RecursiveSitemap = True`
+
+#### `SitemapAllowSubdomains` (boolean)
+
+*This will only be checked if* `Sitemap = True`.
+Search for sitemaps on subdomains and crawl them as well.
+
+Default: `SitemapAllowSubdomains = True`
+
+#### `IgnoreSubdomains` (boolean)
+
+Ignore crawls on subdomains of the given url.
+
+Default: `IgnoreSubdomains = True`
+
+
+### `[Heuristics]`-Section
+
+This section provides the default-settings on heuristics and how they should be used.
+These settings are often overwritten per site in `input_data.json`.
+
+#### `enabled_heuristics` (dict, containing mixed types)
+
+This option sets the default settings on how which heuristics should be used on sites not overwriting these settings.
+It is a dict containing as key the heuristic-name which should be enabled (disabled should just not be listed here).
+The value can - depending on the heuristic - be bool, string, int, float.
+
+ * When a heuristic provides a boolean (like the `og_type`) heuristic, just add `"og_type": True` to the dict to enable the heuristic. The site will pass the heuristic if the method `og_type` returns `True`. **Do not add a bool-heuristic like this:** `"og_type": False`. This will result in unexpected behaviour.
+ * If a heuristic provides a string, add `"string_heuristic": "matched_value"` to the dict. This way, if the return of `string_heuristic` matches `matched_value`, the site will pass otherwise not.
+ * If a heuristic provides a float (like `linked_headlines`) or an int, there are multiple possibilities to handle this:
+
+     * `"linked_headlines": "0"`, `"linked_headlines": "=0"`, `"linked_headlines": 0`: If `linked_headlines` matches the value (here `0`) the site will pass the test, otherwise fail.
+     * `"linked_headlines": "<1.4"`: If `linked_headlines` is lower than the value (here lower `1.4`) the site will pass the test, otherwise fail.
+     * `"linked_headlines": ">1"`: If `linked_headlines` is higher than the value (here higher `1`) the site will pass the test, otherwise fail.
+     * `"linked_headlines": "<=1.3"`: If `linked_headlines` is lower or equal the value (here lower or equal `1.3`) the site will pass the test, otherwise fail.
+     * `"linked_headlines": ">=2"`: If `linked_headlines` is higher or equal the value (here higher or equal `2`) the site will pass the test, otherwise fail.
+     * **Do not put spaces between** `<`**,** `>`**,** `<=`**,** `>=` **or** `=` **and the number!**
+
+**All tests have to be passed to download the site. If one heuristic fails, the site will not be downloaded.**
+
+Available heuristics are methods in the class `heuristics` in the file `./newscrawler/helper_classes/heuristics.py`.
+
+Default: `enabled_heuristics = {"og_type": True, "linked_headlines": "<=0.5"}`
+
+#### `min_headlines_for_linked_test` (int)
+
+This option is for the `linked_headlines`-heuristic.
+It cannot be overwritten by `input_data.json`.
+
+The heuristic `linked_headlines` checks for the ratio of headlines containing a link and headlines on a site.
+This option disables the heuristic (and let sites automatically pass the test) if these sites have less than this number of headlines on the site.
+
+Default: `min_headlines_for_linked_test = 5`
+
+
+### `[Files]`-Section
+
+This section contains links to files needed to run the crawler.
+
+#### `URLInput` (string)
+
+The location of the `input_data.json` file.
+
+Default: `URLInput = ./input_data.json`
+
+
+### `[Database]`-Section
+
+This section contains the options to set the connection to a MariaDB / MySQL-database.
+*As you may see here are often no default values given. And we guess you know why. ;-)*
+
+#### `host` (string)
+
+The host of the database.
+
+Default: `host = localhost`
+
+#### `port` (int)
+
+The port the MariaDB / MySQL-server is running on.
+
+Default: `port = 3306`
+
+#### `db` (string)
+
+The database, the newscrawler should use.
+
+Example: `database = newscrawler`
+
+#### `username` (string)
+
+The username to connect to the database.
+
+Example: `username = user_having_access_to_newscrawler_database`
+
+#### `password` (string)
+
+The password matching the user to connect to the database.
+
+Example: `password = 123456`
+
+### `[Scrapy]`-Section
+
+This section is a replacement for the [settings.py](http://doc.scrapy.org/en/1.1/topics/settings.html#built-in-settings-reference) provided by scrapy.
+You can just paste all the scrapy-settigns here.
+A list of options can be found [here](http://doc.scrapy.org/en/1.1/topics/settings.html#built-in-settings-reference).
+*These settings will be applied to all crawlers.*
