@@ -105,6 +105,12 @@ Afterwards you can run by executing `initial.py`:
 $ python initial.py
 ```
 
+For resuming a crawl type
+
+```
+$ python initial.py --resume
+```
+
 # Comments & References
 
 \[1\]: These files are empty but required because otherwise python would not recognize these directories as packages.
