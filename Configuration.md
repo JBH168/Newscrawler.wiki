@@ -26,7 +26,7 @@ URLInput = ../../another_input_data.json
 
 As mentioned before, the newscrawler needs two configuration-files, by default called `newscrawler.cfg` and `input_data.json`, both located in the root-dir.
 
-## `newscrawler.cfg`
+## newscrawler.cfg
 
 The newscrawler-file contains the configuration for crawler-specific settings, default settings for all sites, database configuration, scrapy-configuration.
 
@@ -249,3 +249,65 @@ This section is a replacement for the [settings.py](http://doc.scrapy.org/en/1.1
 You can just paste all the scrapy-settigns here.
 A list of options can be found [here](http://doc.scrapy.org/en/1.1/topics/settings.html#built-in-settings-reference).
 *These settings will be applied to all crawlers.*
+
+
+
+## input_data.json
+
+This file contains the urls of the sites where the crawers should start from.
+In this file you can set site-specific settings, e.g. which heuristic should be used on which site.
+
+The format of this JSON-file looks like this (and pay attention: This is JSON, not python. So booleans are `true` and `false`, not `True` and `False`):
+
+```js
+{
+  "base_urls":
+  [
+    {
+      "url": "http://example.com",   // The site to crawl
+      "crawler": "sitemap",          // The crawler to use.
+      "overwrite_heuristics": {      // Overwrite the default heuristics as set in newscrawler.cfg
+        "og_type": false,            // Disable this heuristic. (Disabling og_type is strongly disadvised)
+        "linked_headlines": "<=0.5"  // The result of linked_headlines must be below/equal 0.5
+      }
+    },
+    {
+      "url": "http://example2.com",  // Another site to crawl
+      "crawler": "recursive",
+      "overwrite_heuristics": {
+        "og_type": true,             // Enable og_type for this site.
+        "linked_headlines": false    // Disable linked_headlines for this site.
+      }
+    }
+  ]
+}
+
+```
+
+So basically the JSON-files has to contain an array called "base_urls".
+This object contains arrays containing objects. These objects must / can contain information or settings for the site as described here:
+
+### url (string, required)
+
+The url a crawler should start from. It is not possible to set a default-value for this in the newscrawler.cfg.
+
+Example: `"url": "http://example.com"`.
+
+### crawler (string, optional)
+
+The crawler which should be used for this site. Default is set in newscrawler.cfg.
+
+Currently possible values are: `sitemap` and `recursive`.
+
+Example: `"crawler": "sitemap"`
+
+### overwrite_heuristics (object, optional)
+
+The heuristics to detect articles which should (not) be used for crawling this site.
+If not mentioned in this object but enabled in the config-file, a heuristic will still be checked.
+
+Examples / Scenario:
+
+ * `og_type` is enabled by default. `"overwrite_heuristics": {"og_type": false}` disables it for a specific site.
+ * `og_type` is disabled by default. `"overwrite_heuristics": {"og_type": true}` enables it for a specific site.
+ * `linked_headlines` has a default value of `"<=0.3"`. `"overwrite_heuristics": {"og_type": "<=0.5"}` changes it to `"<=0.5"` for a specifc site.
