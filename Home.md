@@ -22,56 +22,63 @@ Classes should only rely on classes which are stored in the same or child-direct
 
  * `.gitignore`
  * `README.md`
- * `initial.py` (the initial starting-script)
  * [`init-db.sql`](database_system) (Basic DB setup file)
+ * `initial.py` (the initial starting-script)
  * `input_data.json` (the input file containing the crawling-urls)
  * `newscrawler.cfg` (e.g. MySQL & file-path configuration)
- * `scrapy.cfg` (Scrapys unextended configuration)
  * `newscrawler/`
 
     * `__init__.py` (*empty* \[1\])
     * [`config.py`](file_newscrawler_config) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
     * `helper.py` (Helper class, containing objects of classes in helper\_classes\/ for passing to the crawler-spiders)
+    * `test_heuristics.py` (A file for testing the heuristics on files already downloaded, only for testing-purposes)
     * `crawler/` (containing mostly basic crawler-logic and scrapy-functionality)
 
         * `__init__.py` (*empty* \[1\])
-        * `items.py` (Scrapys items-functionality, not implemented)
-        * `pipelines.py` (Scrapys pipelines-functionality, not implemented)
-        * `setting.py` (Scrapys projects-settings file)
+        * `items.py` (Scrapys items-functionality)
+        * `pipelines.py` (Scrapys pipelines-functionality, handling database inserts)
+        * `scrapy.cfg` (Scrapys config-settings file, only required for running standalone crawlers which is not supported)
+        * `setting.py` (Scrapys projects-settings file, only required for running standalone crawlers which is not supported)
         * `spiders/` (The basic crawlers)
 
             * `__init__.py` (*empty* \[1\])
-            * `Crawler.py` (*normal* href-following crawler)
-            * `SitemapCrawler.py` (crawler reading the sitemaps via robots.txt)
+            * `recursiveCrawler.py` (href-following, recursive crawler)
+            * `recursiveSitemapCrawler.py` (crawler using the sitemap as starting point, then going recursive)
+            * `rssCrawler.py` (RSS-Feed-crawler)
+            * `sitemapCrawler.py` (crawler reading the sitemaps via robots.txt)
 
     * `helper_classes/`
 
         * `__init__.py` (*empty* \[1\])
-        * `download.py` (Basic downloading functionality)
-        * `heuristics.py` (Article-recognisation heuristics)
+        * `heuristics.py` (article-recognisation heuristics)
+        * `parse_crawler.py` (helper class for the crawlers parse-method)
+        * `savepath_parser.py` (helper-class for saving files)
         * `url_extractor.py` (URL-Extraction-helper)
+        * `sub_classes/`
+
+            * `__init__.py` (*empty* \[1\])
+            * `heuristics_manager.py` (class used in heuristics.py for easier configuration lateron)
 
 ## Basic setup & dependencies
 
 __This Crawler is written in Python 2.7 and depends on the current (1.1) Version of scrapy, which is as well written in Python 2.7. Therefore, on some systems you have to use__ `pip2.7` __instead of__ `pip` __and__ `python2.7` __instead of__ `python` __(or similar).__
 
-You need to install scrapy as an dependency (needs sudo):
+Dependencies:
 
-```
-$ pip install scrapy
-```
+ * [Scrapy 1.1](http://scrapy.org) ([Installation guide](http://doc.scrapy.org/en/1.1/intro/install.html))
+ * [Python MySQL-Connector](https://dev.mysql.com/downloads/connector/python/) ([Installation guide](https://dev.mysql.com/doc/connector-python/en/connector-python-installation.html))
+ * [MariaDB](https://mariadb.org/) ([Installation guide](https://mariadb.com/kb/en/mariadb/binary-packages/)) or [MySQL-Server](https://dev.mysql.com/downloads/mysql/) ([Installation guide](https://dev.mysql.com/doc/refman/5.7/en/installing.html))
 
-The mysql.connector is a dependency of the DatabaseStorage pipeline (needs sudo):
-```
-$ apt-get install python-mysql.connector
-```
-
-Next clone the repository and switch into the directory:
+After installing these dependencies:
 
 ```
 $ git clone https://bitbucket.org/sciplore/ccolon_newscrawler.git
 $ cd ccolon_newscrawler/newscrawler
 ```
+
+Now the database and the tables have to be added.
+Therefore conenct to the database and create a database and execute the `init-db.sql` (provided in the root directory of the project) on the database.
+
 
 Now setup the input-urls in the file `./input_data.json`.
 
@@ -88,7 +95,7 @@ It has to follow this format:
 
 So basically a JSON-object containing an Array named "base_urls" containing objects where each of these objects contain a String named "url" which is the base-url of the site.
 
-After you set up your sites, you should take a look in the configuration-file, `./newscrawler.cfg`. Any further options should be documented there.
+After you set up your sites, you should take a look in the configuration-file, `./newscrawler.cfg`. There you have to set the correct values in the `[Database]`-Section for allowing the crawler to connect to the database.
 
 Afterwards you can run by executing `initial.py`:
 
