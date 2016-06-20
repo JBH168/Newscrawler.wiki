@@ -15,7 +15,6 @@ The `CurrentVersion`-Table consists of the following columns:
 * `downloadDate : datetime` *(datetime of storage in DB / file system)*
 * `sourceDomain : varchar(255)`
 * `url : varchar (2000)` *(URL of the downloaded file)*
-* `hashedName : varchar(32)` *(for the file name)*
 * `title : varchar(255)` *(content of the title-html-tag of news article)*
 * `version : unsigned smallint` *(for the distinction of different downloads - you can directly see, how many versions of this article are downloaded before; direct access to a certain version)*
 * `descendant : unsigned int` *(id of descendant version, not interesting for article extraction)*
