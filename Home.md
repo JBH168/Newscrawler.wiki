@@ -2,7 +2,7 @@
 
 CColon Webcrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
 
-Its goal is to download news-article (and only news-article) of multiple sites.
+Its goal is to download news-articles (and only news-articles) of multiple sites.
 
 It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
 
