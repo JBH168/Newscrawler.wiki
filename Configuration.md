@@ -310,4 +310,4 @@ Examples / Scenario:
 
  * `og_type` is enabled by default. `"overwrite_heuristics": {"og_type": false}` disables it for a specific site.
  * `og_type` is disabled by default. `"overwrite_heuristics": {"og_type": true}` enables it for a specific site.
- * `linked_headlines` has a default value of `"<=0.3"`. `"overwrite_heuristics": {"og_type": "<=0.5"}` changes it to `"<=0.5"` for a specifc site.
+ * `linked_headlines` has a default value of `"<=0.5"`. `"overwrite_heuristics": {"og_type": "<=0.3"}` changes it to `"<=0.3"` for a specifc site.

@@ -8,6 +8,7 @@ It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
 
 ## Notes, Links & Classes
 
+ * [Setup](Setup)
  * [Thinking Process](Thinking_process)
  * [Logging](Logging)
  * [Database System](database_system)
@@ -60,6 +61,8 @@ Classes should only rely on classes which are stored in the same or child-direct
             * `heuristics_manager.py` (class used in heuristics.py for easier configuration lateron)
 
 ## Basic setup & dependencies
+
+_For a longer setup-walkthrough (for linux) view [here](Setup.md)._
 
 __This Crawler is written in Python 2.7 and depends on the current (1.1) Version of scrapy, which is as well written in Python 2.7. Therefore, on some systems you have to use__ `pip2.7` __instead of__ `pip` __and__ `python2.7` __instead of__ `python` __(or similar).__
 
