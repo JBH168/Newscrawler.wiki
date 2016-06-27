@@ -10,7 +10,7 @@ Some packages installed here may have other (but similar) names on other distrib
 The setup-process should also be very similar for Windows or Mac-systems as well, but when installing dependencies, these must be installed manually.
 A link to the site will be provided.
 
-All commands executed here are meant to be executed on an Ubunut-systems.
+All commands executed here are meant to be executed on an Ubuntu-system.
 So for example all `apt-get`-commands must be replaced with the correct command of your system.
 
 For some commands `sudo` may be required.
