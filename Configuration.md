@@ -10,7 +10,7 @@ The default location of the files is in the root-folder of the project, the cfg-
 Executing the crawler with another cfg-file is possible by passing the cfg-file-location as first argument:
 
 ```
-$ python2.7 ../../another_newscrawler.cfg
+$ python2.7 ./initial.py ../../another_newscrawler.cfg
 ```
 
 The location of the `input_data.json` file can be changed in the cfg-file.
@@ -115,34 +115,22 @@ For further information check the documentation of the `input_data.json` below t
 
 The savepath of the files which will be downloaded. The save-path provides many the following interpolation options:
 
-| Interpolation-String            | Meaning                                                                                                                                                                                                                                                                                                                                                              |
-|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `%time_downloaded(<code>)`      | Current time at download. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                                 |
-| `%time_execution(<code>)`       | The time, when the crawler-execution was started. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                |
-| `%timestamp_download`           | Current time at download (unix-timestamp).                                                                                                                                                                                                                                                                                                                           |
-| `%timestamp_execution`          | The time, when the crawler-execution was started (unix-timestamp).                                                                                                                                                                                                                                                                                                   |
-| `%domain`                       | The domain of the crawled file not containing any subdomains (not including www as well)                                                                                                                                                                                                                                                                             |
-| `%md5_domain(<size>)`           | First `<size>` chars of md5 hash of %domain.                                                                                                                                                                                                                                                                                                                           |
-| `%full_domain`                  | The domain including subdomains.                                                                                                                                                                                                                                                                                                                                     |
-| `%url_directory_string(<size>)` | The first `<size>` chars of the directories on the server (e.g. `http://panamapapers.sueddeutsche.de/articles/56f2c00da1bb8d3c3495aa0a/` would evaluate to `articles_56f2c00da1bb8d3c3495aa0a`, but stripped to `<size>` chars), no filename                                                                                                                             |
-| `%url_file_name(<size>)`        | First `<size>` chars of the file name (without type) on the server (e.g. `http://www.spiegel.de/wirtschaft/soziales/ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466.html` would evaluate to `ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466`, stripped to <size> chars). No filenames (indexes) will evaluate to index. |
-| `%md5_url_file_name(<size>)`    | First `<size>` chars of md5 hash of %url_file_name.                                                                                                                                                                                                                                                                                                                    |
-| `%max_url_file_name`            | First x chars of %url_file_name, so the entire savepath has a length of the max possible length for a windows file system (260 characters - 1 `<NUL>`).                                                                                                                                                                                                                |
+| Interpolation-String                | Meaning                                                                                                                                                                                                                                                                                                                                                              |
+|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `%time_downloaded(<code>)`          | Current time at download. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                                 |
+| `%time_execution(<code>)`           | The time, when the crawler-execution was started. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                |
+| `%timestamp_download`               | Current time at download (unix-timestamp).                                                                                                                                                                                                                                                                                                                           |
+| `%timestamp_execution`              | The time, when the crawler-execution was started (unix-timestamp).                                                                                                                                                                                                                                                                                                   |
+| `%domain`                           | The domain of the crawled file not containing any subdomains (not including www as well)                                                                                                                                                                                                                                                                             |
+| `%md5_domain(<size>)`               | First `<size>` chars of md5 hash of %domain.                                                                                                                                                                                                                                                                                                                           |
+| `%full_domain`                      | The domain including subdomains.                                                                                                                                                                                                                                                                                                                                     |
+| `%url_directory_string(<size>)`     | The first `<size>` chars of the directories on the server (e.g. `http://panamapapers.sueddeutsche.de/articles/56f2c00da1bb8d3c3495aa0a/` would evaluate to `articles_56f2c00da1bb8d3c3495aa0a`, but stripped to `<size>` chars), no filename                                                                                                                             |
+| `%md5_url_directory_string(<size>)` | First `<size>` chars of md5 hash of %url_directory_string(<size>) |
+| `%url_file_name(<size>)`            | First `<size>` chars of the file name (without type) on the server (e.g. `http://www.spiegel.de/wirtschaft/soziales/ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466.html` would evaluate to `ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466`, stripped to <size> chars). No filenames (indexes) will evaluate to index. |
+| `%md5_url_file_name(<size>)`        | First `<size>` chars of md5 hash of %url_file_name.                                                                                                                                                                                                                                                                                                                    |
+| `%max_url_file_name`                | First x chars of %url_file_name, so the entire savepath has a length of the max possible length for a windows file system (260 characters - 1 `<NUL>`).                                                                                                                                                                                                                |
 
 Default: `./data/%time_execution(%Y)/%time_execution(%m)/%time_execution(%d)/%domain/%max_url_file_name.html`
-
-#### `Sitemap` (boolean)
-
-By default use the sitemap-crawler on the sites and not the recursive crawler.
-
-Default: `Sitemap = True`
-
-#### `RecursiveSitemap` (boolean)
-
-*This will only be checked if* `Sitemap = True`.
-Mix recursive crawling and sitemap crawling.
-
-Default: `RecursiveSitemap = True`
 
 #### `SitemapAllowSubdomains` (boolean)
 
