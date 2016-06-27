@@ -43,10 +43,10 @@ Classes should only rely on classes which are stored in the same or child-direct
         * `spiders/` (The basic crawlers)
 
             * `__init__.py` (*empty* \[1\])
-            * `recursiveCrawler.py` (href-following, recursive crawler)
-            * `recursiveSitemapCrawler.py` (crawler using the sitemap as starting point, then going recursive)
-            * `rssCrawler.py` (RSS-Feed-crawler)
-            * `sitemapCrawler.py` (crawler reading the sitemaps via robots.txt)
+            * [`recursiveCrawler.py`](file_recursiveCrawler) (href-following, recursive crawler)
+            * [`recursiveSitemapCrawler.py`](file_recursiveSitemapCrawler) (crawler using the sitemap as starting point, then going recursive)
+            * [`rssCrawler.py`](file_rssCrawler) (RSS-Feed-crawler)
+            * [`sitemapCrawler.py`](file_sitemapCrawler) (crawler reading the sitemaps via robots.txt)
 
     * `helper_classes/`
 
