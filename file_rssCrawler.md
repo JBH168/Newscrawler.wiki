@@ -10,7 +10,7 @@ This spider starts on the given url, extracts the site's rss feed, parses the fo
 
 This spider should work on any given webpage that contains a valid href to a valid xml feed (rss).
 
-## Findings
+## Reliability
 
 The spider finds only those articles that are listed in the xml feed.
 
