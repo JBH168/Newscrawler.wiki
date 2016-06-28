@@ -12,7 +12,7 @@ At last, it tests the response on being an article and passes it to the pipeline
 
 This spider should work on any given webpage that does have a robots.txt and lists a valid link to a valid sitemap within it.
 
-## Findings
+## Reliability
 
 The spider finds every article that is listed in the sitemap and every article that can be accessed by following links that do not point to off-domain-pages from any of those pages.
 
