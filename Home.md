@@ -51,7 +51,7 @@ Classes should only rely on classes which are stored in the same or child-direct
     * `helper_classes/`
 
         * `__init__.py` (*empty* \[1\])
-        * `heuristics.py` (article-recognisation heuristics)
+        * [`heuristics.py`](file_newscrawler_helper_classes_heuristics) (article-recognisation heuristics)
         * `parse_crawler.py` (helper class for the crawlers parse-method)
         * `savepath_parser.py` (helper-class for saving files)
         * `url_extractor.py` (URL-Extraction-helper)
