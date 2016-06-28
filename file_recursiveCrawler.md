@@ -12,7 +12,7 @@ At last, it tests the response on being an article and passes it to the pipeline
 
 This spider should work on any given webpage.
 
-## Findings
+## Reliability
 
 The spider finds every article that can be accessed by following links from the given url that do not point to off-domain-pages.
 This spider obviously does not find articles, that aren't linked anywhere on the domain (it may not find some articles listed in the page's sitemap).
