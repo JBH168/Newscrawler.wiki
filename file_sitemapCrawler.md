@@ -10,7 +10,7 @@ This spider extracts and crawls the domains' sitemap from (subdomain.)*domain.to
 
 This spider should work on any given webpage that does have a robots.txt and lists a valid link to a valid sitemap within it.
 
-## Findings
+## Reliability
 
 The spider finds every article that is listed in the sitemap. There's no guarantee though that every published article is listed in the sitemap.
 
