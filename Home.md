@@ -15,6 +15,7 @@ It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
  * [IDE](ide)
  * [Output](Output)
  * [Configuring the newscrawler](Configuration)
+ * [Spiders](Spiders)
 
 ## Files
 
@@ -40,7 +41,7 @@ Classes should only rely on classes which are stored in the same or child-direct
         * `pipelines.py` (Scrapys pipelines-functionality, handling database inserts)
         * `scrapy.cfg` (Scrapys config-settings file, only required for running standalone crawlers which is not supported)
         * `setting.py` (Scrapys projects-settings file, only required for running standalone crawlers which is not supported)
-        * `spiders/` (The basic crawlers)
+        * [`spiders/`](Spiders) (The basic crawlers)
 
             * `__init__.py` (*empty* \[1\])
             * [`recursiveCrawler.py`](file_recursiveCrawler) (href-following, recursive crawler)
