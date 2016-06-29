@@ -16,6 +16,7 @@ It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
  * [Output](Output)
  * [Configuring the newscrawler](Configuration)
  * [Spiders](Spiders)
+ * [Article Identification](file_newscrawler_helper_classes_heuristics)
 
 ## Files
 
