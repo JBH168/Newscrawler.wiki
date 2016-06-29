@@ -2,6 +2,8 @@
 
 This page informs you about the available spiders and when they should be used.
 
+The default spider is set in the config file's section Crawler, which to date is the [recursiveCrawler](file_recursiveCrawler).
+
 ## [rssCrawler](file_rssCrawler)
 
 The rssCrawler crawls a page's rss feed
