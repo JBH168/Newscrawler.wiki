@@ -1,4 +1,4 @@
-# Article-Detection-Heuristics
+# Heuristics for article detection
 
 The goal of the heuristics is to detect whether a site is a news-article or not.
 
