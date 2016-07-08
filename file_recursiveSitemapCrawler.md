@@ -20,4 +20,4 @@ This crawler might find the most articles of all the crawlers.
 
 ## When to use
 
-This spider is about as fast as the recursive crawler since it crawls a lot of hrefs that point to invalid pages, off-domain-pages and already crawled pages. It might find more articles than any other crawler and should be used if completeness is the most important.
+This spider is about as slow as the recursive crawler since it crawls a lot of hrefs that point to invalid pages, off-domain-pages and already crawled pages. It might find more articles than any other crawler and should only be used if completeness is the most important.
