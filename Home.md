@@ -27,7 +27,8 @@ Classes should only rely on classes which are stored in the same or child-direct
  * `.gitignore`
  * `README.md`
  * [`init-db.sql`](database_system) (Basic DB setup file)
- * `initial.py` (the initial starting-script)
+ * `start_processes.py` (the initial starting-script)
+ * `single_crawler.py` (for managing a single crawler)
  * `input_data.json` (the input file containing the crawling-urls)
  * `newscrawler.cfg` (e.g. MySQL & file-path configuration)
  * `newscrawler/`
@@ -41,15 +42,14 @@ Classes should only rely on classes which are stored in the same or child-direct
         * `__init__.py` (*empty* \[1\])
         * `items.py` (Scrapys items-functionality)
         * `pipelines.py` (Scrapys pipelines-functionality, handling database inserts)
-        * `scrapy.cfg` (Scrapys config-settings file, only required for running standalone crawlers which is not supported)
-        * `setting.py` (Scrapys projects-settings file, only required for running standalone crawlers which is not supported)
         * [`spiders/`](Spiders) (The basic crawlers)
 
             * `__init__.py` (*empty* \[1\])
-            * [`recursiveCrawler.py`](file_recursiveCrawler) (href-following, recursive crawler)
-            * [`recursiveSitemapCrawler.py`](file_recursiveSitemapCrawler) (crawler using the sitemap as starting point, then going recursive)
-            * [`rssCrawler.py`](file_rssCrawler) (RSS-Feed-crawler)
-            * [`sitemapCrawler.py`](file_sitemapCrawler) (crawler reading the sitemaps via robots.txt)
+            * [`download_crawler`](file_download_crawler) (for downloading a set of urls)
+            * [`recursive_crawler.py`](file_recursive_crawler) (href-following, recursive crawler)
+            * [`recursive_sitemap_crawler.py`](file_recursive_sitemap_crawler) (crawler using the sitemap as starting point, then going recursive)
+            * [`rss_crawler.py`](file_rss_crawler) (RSS-Feed-crawler)
+            * [`sitemap_crawler.py`](file_sitemap_crawler) (crawler reading the sitemaps via robots.txt)
 
     * `helper_classes/`
 
