@@ -4,7 +4,7 @@ This class is a scrapy Spider.
 
 ## Functionality
 
-This spider starts at a given url and then recursively crawls all hrefs if the hrefs do not match the ignoreRegex set in the .json file or any of the ignore_file_extensions set in the .cfg file.
+This spider starts at a given url and then recursively crawls all hrefs if the hrefs do not match the ignore_regex set in the .json file or any of the ignore_file_extensions set in the .cfg file.
 
 At last, it tests the response on being an article and passes it to the pipeline if the result is positive.
 
