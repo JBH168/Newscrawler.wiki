@@ -279,6 +279,8 @@ This object contains arrays containing objects. These objects must / can contain
 
 The url a crawler should start from. It is not possible to set a default-value for this in the newscrawler.cfg.
 
+If [Download](file_download_crawler) is used, this may also be a list of urls (list of strings).
+
 Example: `"url": "http://example.com"`.
 
 ### crawler (string, optional)
