@@ -1,4 +1,4 @@
-# rssCrawler.py
+# RssCrawler.py
 
 This class is a scrapy Spider.
 
