@@ -1,10 +1,10 @@
-# recursiveSitemapCrawler.py
+# RecursiveSitemapCrawler.py
 
 This class is a scrapy SitemapSpider.
 
 ## Functionality
 
-This spider extracts and crawls the domains' sitemap from (subdomain.)*domain.topleveldomain/robots.txt, then recursively crawls all hrefs if the hrefs do not match the ignoreRegex set in the .json file or any of the ignoreFileExtensions set in the .cfg file.
+This spider extracts and crawls the domains' sitemap from its robots.txt, then recursively crawls all hrefs if the hrefs do not match the ignore_regex set in the .json file or any of the ignore_file_extensions set in the .cfg file.
 
 At last, it tests the response on being an article and passes it to the pipeline if the result is positive.
 
