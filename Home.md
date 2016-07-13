@@ -2,6 +2,7 @@
 
 | [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](developer) | [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](user2)  |
 |:-:|:-:|
+|   |   |
 
 CColon Webcrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
 
