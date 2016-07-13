@@ -1,10 +1,10 @@
-# sitemapCrawler.py
+# SitemapCrawler.py
 
 This class is a scrapy SitemapSpider.
 
 ## Functionality
 
-This spider extracts and crawls the domains' sitemap from (subdomain.)*domain.topleveldomain/robots.txt, meaning the crawler will test every link in the sitemap on being an article and passes it to the pipeline if the result is positive.
+This spider extracts and crawls the domains' sitemap from its robots.txt, meaning the crawler will test every link in the sitemap on being an article and passes it to the pipeline if the result is positive.
 
 ## Requirements
 

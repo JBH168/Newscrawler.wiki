@@ -281,6 +281,10 @@ The url a crawler should start from. It is not possible to set a default-value f
 
 Example: `"url": "http://example.com"`.
 
+If [Download](file_download_crawler) is used, this may also be a list of urls (list of strings).
+
+Example: `"url": ["http://example.com/1", "http://example.com/2"]`.
+
 ### crawler (string, optional)
 
 The crawler which should be used for this site. Default is set in newscrawler.cfg.

@@ -2,26 +2,32 @@
 
 This page informs you about the available spiders and when they should be used.
 
-## [rssCrawler](file_rssCrawler)
+The default spider is set in the config file's section Crawler, which to date is the [RecursiveCrawler](file_recursive_crawler).
 
-The rssCrawler crawls a page's rss feed
+## [Download](project_files/download_crawler)
+
+This crawler simply downloads any given url.
+
+## [RssCrawler](project_files/rss_crawler)
+
+The RssCrawler crawls a page's rss feed
 
 This crawler should be used whenever it is important to **update** an already existing database with the latest articles. Since only the latest articles are listed in the rss feed, this crawler should be executed at a high frequency (daemonize).
 
-## [sitemapCrawler](file_sitemapCrawler)
+## [SitemapCrawler](project_files/sitemap_crawler)
 
-The sitemapCrawler crawls a page's sitemap.
+The SitemapCrawler crawls a page's sitemap.
 
 This crawler should be used whenever possible, as it is very efficient.
 
-## [recursiveCrawler](file_recursiveCrawler)
+## [RecursiveCrawler](project_files/recursive_crawler)
 
-The recursiveCrawler crawls a page by recursively following links.
+The RecursiveCrawler crawls a page by recursively following links.
 
-This crawler should be used whenever the sitemapCrawler fails, as it is less efficient.
+This crawler should be used whenever the SitemapCrawler fails, as it is less efficient.
 
-## [recursiveSitemapCrawler](file_recursiveSitemapCrawler)
+## [RecursiveSitemapCrawler](project_files/recursive_sitemap_crawler)
 
-The recursiveSitemapCrawler crawls a page's sitemap and follows all links recursively. It basically combines the sitemapCrawler and the recursiveCrawler into one crawler.
+The RecursiveSitemapCrawler crawls a page's sitemap and follows all links recursively. It basically combines the SitemapCrawler and the RecursiveCrawler into one crawler.
 
 This crawler should be used whenever it is important to crawl as many articles as possible.

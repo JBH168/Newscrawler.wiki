@@ -4,39 +4,31 @@ We use MySQL for the storage of meta information about the news article. The HTM
 
 The advantages with this solution include a smaller and more easily transferable database, direct access to the raw HTML files, and the option to compress files which are no longer needed. 
 
-The MySQL database consists of two tables "CurrentVersion" and "ArchiveVersion". "CurrentVersion" is a duplicate of the table "ArchiveVersion". 
-In the table "CurrentVersion" only the latest articles are saved. The other table consists of all old versions, respectively with the according meta-information. During a further crawling, the topically crawled articles are stored in the CurrentVersion-table. The relevant old version of the crawled article (after comparison of URL) - that is in the CurrentVersion-table until then - is shifted to the ArchiveVersion-table. With the attributes "ancestor" and "descendant" a connection between the different versions is created.
-Subsequently all current versions of the news articles reside in the CurrentVersion-table - all old versions in the ArchiveVersion-table. Thus a direct access to all current versions without browsing a huge table with all articles is possible.  
+The MySQL database consists of two tables "CurrentVersions" and "ArchiveVersions". "CurrentVersions" is a duplicate of the table "ArchiveVersions". 
+In the table "CurrentVersions" only the latest articles are saved. The other table consists of all old versions, respectively with the according meta-information. During a further crawling, the topically crawled articles are stored in the CurrentVersions-table. The relevant old version of the crawled article (after comparison of URL) - that is in the CurrentVersions-table until then - is shifted to the ArchiveVersions-table. With the attributes "ancestor" and "descendant" a connection between the different versions is created.
+Subsequently all current versions of the news articles reside in the CurrentVersions-table - all old versions in the ArchiveVersions-table. Thus a direct access to all current versions without browsing a huge table with all articles is possible.  
 
 ## Meta information
 
-The database consists of the following attributes and corresponding data types:
+The database (each of the tables) consists of the following attributes and corresponding data types:
 
 
 * `id : unsigned int`
-* `localPath : varchar(255)`		*(link to HTML code in file system)*
-* `modifiedDate : datetime`             *(upload or modification date of article)*
-* `downloadDate : datetime`		*(datetime of storage in DB / file system)*
-* `sourceDomain : varchar(255)`
+* `local_path : varchar(255)`		*(link to HTML code in file system)*
+* `modified_date : datetime`             *(upload or modification date of article)*
+* `download_date : datetime`		*(datetime of storage in DB / file system)*
+* `source_domain : varchar(255)`
 * `url : varchar (2000)`
-* `title : varchar(255)`                *(title of news article)*
+* `rss_title : varchar(255)`                *(RSS title of news article)*
+* `html_title : varchar(255)`            *(HTML title of news article)'
 * `version : unsigned smallint`         *(for the distinction of different downloads - you can directly see, how many versions of this article are downloaded before; direct access to a certain version)*
 * `ancestor : unsigned int`		*(id of ancestor version)*
 * `descendant : unsigned int`		*(id of descendant version)*
 
-Below a preliminary sketch of the DB implementation (a single row of the CurrentVersion-table).
+Below the Entity Relationship Diagram of the database.
 
-```
-id: 1234
-localPath: ./2016/06/01/www.zeit.de/polizei-offene-haftbefehle-pol_0b4eda368d6c23058aa4f32c596857.html (not final)
-modifiedDate: 2016-06-01 10:40:00
-downloadDate: 2016-06-01 12:55:00
-sourceDomain: http://www.zeit.de/index
-url: http://www.zeit.de/politik/deutschland/2016-05/polizei-offene-haftbefehle-politisch-motivierte-taten
-hashedName: (in process)
-title: 280 Tage auf der Flucht
-version: 3
-ancestor: 1215
-descendant: null
-```
+![ERDiagram.png](https://bitbucket.org/repo/yk9LaG/images/2530413800-ERDiagram.png)
+
+
+
 

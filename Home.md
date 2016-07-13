@@ -1,6 +1,6 @@
 # CColon-Webcrawler
 
-| [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](developer) | [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](user)  |
+| [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](developer) | [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](user2)  |
 |:-:|:-:|
 
 CColon Webcrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
@@ -47,7 +47,7 @@ Classes should only rely on classes which are stored in the same or child-direct
         * [`spiders/`](Spiders) (The basic crawlers)
 
             * `__init__.py` (*empty* \[1\])
-            * `download_crawler.py`
+            * [`download_crawler.py`](project_files/download_crawler) A download crawler for testing.
             * [`recursive_crawler.py`](project_files/recursive_crawler) (href-following, recursive crawler)
             * [`recursive_sitemap_crawler.py`](project_files/recursive_sitemap_crawler) (crawler using the sitemap as starting point, then going recursive)
             * [`rss_crawler.py`](project_files/rss_crawler) (RSS-Feed-crawler)
