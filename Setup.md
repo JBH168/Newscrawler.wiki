@@ -228,7 +228,7 @@ Now you are ready to go.
 You can start the crawler by invoking:
 
 ```
-python ./initial.py
+python ./start_processes.py
 ```
 
 Depending on your the Debug option set in the `newscrawler.cfg`, you should see none to many output-messages.

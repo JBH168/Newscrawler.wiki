@@ -1,5 +1,8 @@
 # CColon-Webcrawler
 
+| [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](developer) | [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](user)  |
+|:-:|:-:|
+
 CColon Webcrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
 
 Its goal is to download news-articles (and only news-articles) of multiple sites.
@@ -23,36 +26,37 @@ Our file structure has a simple file-hierarchy.
 Classes should only rely on classes which are stored in the same or child-directories.
 
  * `.gitignore`
- * `README.md`
  * [`init-db.sql`](database_system) (Basic DB setup file)
  * `initial.py` (the initial starting-script)
  * `input_data.json` (the input file containing the crawling-urls)
  * `newscrawler.cfg` (e.g. MySQL & file-path configuration)
+ * `README.md`
+ * `requirements.txt` (simple Python requirements.txt)
+ * `single_crawler.py` (A single crawler-manager)
+ * `start_processes.py` (**Entry point**, manages all crawlers)
  * `newscrawler/`
 
     * `__init__.py` (*empty* \[1\])
-    * [`config.py`](file_newscrawler_config) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
+    * [`config.py`](project_files/newscrawler_config) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
     * `helper.py` (Helper class, containing objects of classes in helper\_classes\/ for passing to the crawler-spiders)
-    * `test_heuristics.py` (A file for testing the heuristics on files already downloaded, only for testing-purposes)
     * `crawler/` (containing mostly basic crawler-logic and scrapy-functionality)
 
         * `__init__.py` (*empty* \[1\])
         * `items.py` (Scrapys items-functionality)
-        * `pipelines.py` (Scrapys pipelines-functionality, handling database inserts)
-        * `scrapy.cfg` (Scrapys config-settings file, only required for running standalone crawlers which is not supported)
-        * `setting.py` (Scrapys projects-settings file, only required for running standalone crawlers which is not supported)
+        * `pipelines.py` (Scrapys pipelines-functionality, handling database inserts, local storage, wrong HTTP-Codes)
         * [`spiders/`](Spiders) (The basic crawlers)
 
             * `__init__.py` (*empty* \[1\])
-            * [`recursiveCrawler.py`](file_recursiveCrawler) (href-following, recursive crawler)
-            * [`recursiveSitemapCrawler.py`](file_recursiveSitemapCrawler) (crawler using the sitemap as starting point, then going recursive)
-            * [`rssCrawler.py`](file_rssCrawler) (RSS-Feed-crawler)
-            * [`sitemapCrawler.py`](file_sitemapCrawler) (crawler reading the sitemaps via robots.txt)
+            * `download_crawler.py`
+            * [`recursive_crawler.py`](project_files/recursive_crawler) (href-following, recursive crawler)
+            * [`recursive_sitemap_crawler.py`](project_files/recursive_sitemap_crawler) (crawler using the sitemap as starting point, then going recursive)
+            * [`rss_crawler.py`](project_files/rss_crawler) (RSS-Feed-crawler)
+            * [`sitemap_crawler.py`](project_files/file_sitemap_crawler) (crawler reading the sitemaps via robots.txt)
 
     * `helper_classes/`
 
         * `__init__.py` (*empty* \[1\])
-        * [`heuristics.py`](file_newscrawler_helper_classes_heuristics) (article-recognisation heuristics)
+        * [`heuristics.py`](project_files/newscrawler_helper_classes_heuristics) (article-recognisation heuristics)
         * `parse_crawler.py` (helper class for the crawlers parse-method)
         * `savepath_parser.py` (helper-class for saving files)
         * `url_extractor.py` (URL-Extraction-helper)
@@ -103,16 +107,16 @@ After you set up your sites, you should take a look in the configuration-file, `
 
 **For further documentation on configuring the crawler [check out this site](Configuration).**
 
-Afterwards you can run by executing `initial.py`:
+Afterwards you can run by executing `start_processes.py`:
 
 ```
-$ python initial.py
+$ python start_processes.py
 ```
 
 For resuming a crawl type
 
 ```
-$ python initial.py --resume
+$ python start_processes.py --resume
 ```
 
 # Comments & References
