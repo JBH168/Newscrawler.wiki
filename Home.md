@@ -1,6 +1,6 @@
 # CColon-Webcrawler
 
-| [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](developer) | [<br />I am a developer <br />*(I want to edit the source)*<br />&nbsp;](user2)  |
+| [I am a developer *(I want to edit the source)*](developer) | [I am a user *(I want to get the tool running)*](user)  |
 |:-:|:-:|
 |   |   |
 
