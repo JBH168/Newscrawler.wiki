@@ -24,8 +24,3 @@ It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
  * [Output](Output)
  * [Configuring the newscrawler](Configuration)
  * [Spiders](Spiders)
-
-
-# Comments & References
-
-\[1\]: These files are empty but required because otherwise python would not recognize these directories as packages.
