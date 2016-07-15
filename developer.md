@@ -1,4 +1,3 @@
-
 ## Files
 
 Our file structure has a simple file-hierarchy.
@@ -43,3 +42,5 @@ Classes should only rely on classes which are stored in the same or child-direct
 
             * `__init__.py` (*empty* \[1\])
             * `heuristics_manager.py` (class used in heuristics.py for easier configuration lateron)
+
+\[1\]: These files are empty but required because otherwise python would not recognize these directories as packages.
