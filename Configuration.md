@@ -157,7 +157,7 @@ This option sets the default settings on how which heuristics should be used on 
 It is a dict containing as key the heuristic-name which should be enabled (disabled should just not be listed here).
 The value can - depending on the heuristic - be bool, string, int, float.
 
- * When a heuristic provides a boolean (like the `og_type`) heuristic, just add `"og_type": True` to the dict to enable the heuristic. The site will pass the heuristic if the method `og_type` returns `True`. **Do not add a bool-heuristic like this:** `"og_type": False`. This will result in unexpected behaviour.
+ * When a heuristic provides a boolean (like the `og_type`) heuristic, just add `"og_type": True` to the dict to enable the heuristic. The site will pass the heuristic if the method `og_type` returns `True`. **Do not add a bool-heuristic like this:** `"og_type": False`. This will result in disabling the heuristic.
  * If a heuristic provides a string, add `"string_heuristic": "matched_value"` to the dict. This way, if the return of `string_heuristic` matches `matched_value`, the site will pass otherwise not.
  * If a heuristic provides a float (like `linked_headlines`) or an int, there are multiple possibilities to handle this:
 
@@ -168,11 +168,21 @@ The value can - depending on the heuristic - be bool, string, int, float.
      * `"linked_headlines": ">=2"`: If `linked_headlines` is higher or equal the value (here higher or equal `2`) the site will pass the test, otherwise fail.
      * **Do not put spaces between** `<`**,** `>`**,** `<=`**,** `>=` **or** `=` **and the number!**
 
-**All tests have to be passed to download the site. If one heuristic fails, the site will not be downloaded.**
+**Enabled heuristics can be tested but still ignored if `pass_heuristics_condition` is set without the heuristic.**
 
 Available heuristics are methods in the class `heuristics` in the file `./newscrawler/helper_classes/heuristics.py`.
 
 Default: `enabled_heuristics = {"og_type": True, "linked_headlines": "<=0.5"}`
+
+#### `pass_heuristics_condition` (string)
+
+This is a string which will be evaluated by the program.
+It may contain any heuristics-name (e.g. `og_type`, `overwrite_heuristics`), `and`, `or`, `(`, `)` and `not`.
+After all heuristics are tested and returned `True` or `False`, this condition will be checked.
+
+So it is possible to combine heuristics that must match together and not every condition has to return `True`.
+
+Example: `(og_type or linked_headlines) and not is_from_subdomain`
 
 #### `min_headlines_for_linked_test` (int)
 
@@ -254,8 +264,9 @@ The format of this JSON-file looks like this (and pay attention: This is JSON, n
     {
       "url": "http://example.com",   // The site to crawl
       "crawler": "sitemap",          // The crawler to use.
+      "pass_heuristics_condition": "og_type or linked_headlines" // Just one of them needs to pass.
       "overwrite_heuristics": {      // Overwrite the default heuristics as set in newscrawler.cfg
-        "og_type": false,            // Disable this heuristic. (Disabling og_type is strongly disadvised)
+        "og_type": true,            // Disable this heuristic. (Disabling og_type is strongly disadvised)
         "linked_headlines": "<=0.5"  // The result of linked_headlines must be below/equal 0.5
       }
     },
@@ -303,3 +314,7 @@ Examples / Scenario:
  * `og_type` is enabled by default. `"overwrite_heuristics": {"og_type": false}` disables it for a specific site.
  * `og_type` is disabled by default. `"overwrite_heuristics": {"og_type": true}` enables it for a specific site.
  * `linked_headlines` has a default value of `"<=0.5"`. `"overwrite_heuristics": {"og_type": "<=0.3"}` changes it to `"<=0.3"` for a specifc site.
+
+### pass_heuristics_condition (string, optional)
+
+Overwrite pass_heuristics_condition from the default config per site.

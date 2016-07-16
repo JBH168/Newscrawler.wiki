@@ -1,7 +1,90 @@
+# I am a developer
+
+Hey there!
+As the user, you should get the project running at first:
+Therefore we have to guides offered to you:
+
+ * [Advanced but short](basic_setup)
+ * [Not so advanced and detailed](Setup)
+
+## Table of contents
+
+  * This site
+
+    * Configuration
+    * Program flow
+
+      * Starting the crawler
+      * Scrapy - Spiders
+      * Heuristics
+      * Scrapy - Pipelines
+
+    * Files
+    * Classes
+
+  * Other sites
+
+    * [Home](Home)
+    * [Basic setup](basic_setup)
+    * [Setailed setup](Setup)
+    * [Configuration](Configuration)
+    * [Database system](database_system)
+    * [IDE](ide)
+    * [Logging](Logging)
+    * [Output](Output)
+    * [Spiders](Spiders)
+    * [Testing](Testing)
+    * [Thinking process](Thinking_process)
+
+## Configuration
+
+Okay. As of now, you should have the program running.
+If you want to edit the source, you should take a look at all the configuration possibilities. Therefore take a look [here](Configuration) and in the files (`input_data.json` and `newscrawler.cfg`).
+
+In general, the default-configuration for all sites is locadet in the `newscrawler.cfg` but many options can be overwritten for each site in the `input_data.json`
+
+## Program flow
+
+Here is an overview of the program flow (this diagram is not an UML-diagram or similar, it is just for clarification on how the program works):
+
+![Program flow](./assets/diagrams/program-diagram.png)
+
+### Starting the crawler
+
+After starting the crawler, subprocesses will be started (depending on the config). For every crawler one will be started - or less if the number of crawlers would be higher than the max threads.
+
+Afterwards in for each crawler `single_crawler.py` will be called. This file manages and sets all the settings for the crawler.
+
+### Scrapy - Spiders
+
+As mentioned before, this project heavily relies on Scrapy 1.1.
+Scrapy is an easy modifiable crawler-framework.
+The crawler functionality (how the crawler works) is set in the spider directory (`./newscrawler/crawler/spiders/`).
+
+Right now there are multiple spiders implemented. For further information on how which spider works, [read here](Spiders).
+
+These spiders check for heuristics.
+
+### Heuristics
+
+We use multiple heuristics to detect whether a site is an article or not. All these heuristics are (and if you want to add some, these should be as well) located in `./newscrawler/helpers/heuristics.py`.
+
+Heuristics can be enabled and disabled per site, also how heuristics work can be changed per site.
+
+Heuristics must return a boolean, a string, an int or a float.
+For each heuristic a value can be set, that must be matched.
+For further documentation, [read the configuration](Configuration).
+
+### Scrapy - Pipelines
+
+Sites that passed the heuristics (from now on called articles) are passed to pipelines. Disabling, enabling and the order of pipelines can be set in in the `[Scrapy]`-section of the `newscrawler.cfg`.
+
+In pipelines, articles can be edited, extracted or (the only thing implemented right now) meta-data can be inserted in the [Database](database_system) and the files on the local storage.
+
 ## Files
 
 Our file structure has a simple file-hierarchy.
-Classes should only rely on classes which are stored in the same or child-directories.
+Classes should only rely on classes which are stored in the same or child-directories (due to the lack of time, we were not able to achieve that in all classes).
 
  * `.gitignore`
  * [`init-db.sql`](database_system) (Basic DB setup file)
@@ -44,3 +127,7 @@ Classes should only rely on classes which are stored in the same or child-direct
             * `heuristics_manager.py` (class used in heuristics.py for easier configuration lateron)
 
 \[1\]: These files are empty but required because otherwise python would not recognize these directories as packages.
+
+## Classes
+
+![class diagram](./assets/diagrams/class-diagram.png)
