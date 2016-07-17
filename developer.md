@@ -35,6 +35,7 @@ Therefore we have to guides offered to you:
     * [Spiders](Spiders)
     * [Testing](Testing)
     * [Thinking process](Thinking_process)
+    * [Troubleshooting](troubleshooting)
 
 ## Configuration
 

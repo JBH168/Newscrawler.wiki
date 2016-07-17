@@ -28,6 +28,7 @@ Now, after you've done that, you should be able to get this thing running.
     * [Spiders](Spiders)
     * [Testing](Testing)
     * [Thinking process](Thinking_process)
+    * [Troubleshooting](troubleshooting)
 
 ## Advanced Settings
 
@@ -43,3 +44,7 @@ For advanced settings, the following things are important for you:
 Your meta-data is saved in a MySQL-database, set in the config.
 It is saved using the structure explained [database_system](here).
 For accessing the data directly, you should use a MySQL-application like [dbeaver](http://dbeaver.jkiss.org/download/) using the same credentials as set in the newscrawler.cfg.
+
+## [Developer?](developer)
+
+[It seems that you are not a developer. But we still encourage you to read also the developer docs to learn more how the crawlers and internals work.](developer)

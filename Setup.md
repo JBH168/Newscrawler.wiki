@@ -76,7 +76,7 @@ $ apt-get install mariadb-server
 
 Afterwards an installation dialogue should appear where the root-password will be set.
 
-## 5. Installing Scrapy
+## 5. Installing dependencies
 
 * [Scrapy Website](http://scrapy.org/)
 
@@ -85,6 +85,12 @@ To install scrapy execute:
 
 ```sh
 $ pip install scrapy
+```
+
+Because the newscrawler is able to run with Python 2 and Python 3, the package `future` must be installed as well:
+
+```sh
+$ pip install future
 ```
 
 ## 6. Installing the newscrawler

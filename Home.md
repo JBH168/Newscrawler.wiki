@@ -14,13 +14,12 @@ Its goal is to download news-articles (and only news-articles) of multiple sites
 
 It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
 
-## Notes, Links & Classes
+## Python Version
 
- * [Setup](Setup)
- * [Thinking Process](Thinking_process)
- * [Logging](Logging)
- * [Database System](database_system)
- * [IDE](ide)
- * [Output](Output)
- * [Configuring the newscrawler](Configuration)
- * [Spiders](Spiders)
+This program was originaly written in Python 2.7 and is tested there.
+We decided to write it in Python 2.7 because Scrapy was only stable with this version.
+Right now Scrapy is in a Python 3-beta. This program can run with Python 2.7 or Python 3.5 but is **only tested with Python 2.7**.
+
+The main problem with Python 3 is the new string handling. Strings can be byte strings and normal strings.
+
+[TypeError Troubleshooting](troubleshooting)
