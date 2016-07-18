@@ -62,3 +62,8 @@ There have been two ideas about implementing the third solution. First, we would
 So, we had a further idea about implementing of the DB: The MySQL database consists of two tables "CurrentVersions" and "ArchiveVersions". "CurrentVersions" is a duplicate of the table "ArchiveVersions". In the table "CurrentVersions" only the latest articles are saved. The other table consists of all old versions, respectively with the according meta-information. During a further crawling, the topically crawled articles are stored in the CurrentVersions-table. The relevant old version of the crawled article (after comparison of URL) - that is in the CurrentVersions-table until then - is shifted to the ArchiveVersions-table. With the attributes "ancestor" and "descendant" a connection between the different versions is created. Subsequently all current versions of the news articles reside in the CurrentVersions-table - all old versions in the ArchiveVersions-table. Thus a direct access to all current versions without browsing a huge table with all articles is possible. This solution entails huge advantages for the further article ectraction: merely overlooking the CurrentVersions-table to hold all current versions of articles at one go!
 
 **After weighing up we decide for the third solution with two tables "CurrentVersions" and "ArchiveVersions". This solution is especially useful for the longterm storage of huge HTML files and the processing of the HTML files of all current versions of articles.**
+
+## Fourth decision: RSS-Crawler
+
+To add the possibility of only crawling the latest articles, we decided to add the RSS-Crawler.
+You can read more about the RSS-Crawler [here](decision_rss).
