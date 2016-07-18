@@ -11,7 +11,7 @@ Therefore we offer you two guides:
 
   * This site
 
-    [TOC]
+[TOC]
 
   * Other sites
 
