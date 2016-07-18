@@ -26,7 +26,7 @@ Therefore we have to guides offered to you:
 
     * [Home](Home)
     * [Basic setup](basic_setup)
-    * [Setailed setup](Setup)
+    * [Detailed setup](Setup)
     * [Configuration](Configuration)
     * [Database system](database_system)
     * [IDE](ide)
