@@ -7,7 +7,7 @@ First of all you should get the project running. Therefore read one of the follo
  * [Advanced but short](basic_setup)
  * [Not so advanced and detailed](Setup)
 
-Now, after you've done that, you should be able to get this thing running.
+After you've done that, you can read more about the configuration etc. below.
 
 ## Table of contents
 
