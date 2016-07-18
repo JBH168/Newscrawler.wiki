@@ -9,7 +9,8 @@ Therefore we offer you two guides:
 
 ## Table of contents
 
-  * This site
+  * This site:
+
 
 [TOC]
 
