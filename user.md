@@ -13,7 +13,7 @@ After you've done that, you can read more about the configuration etc. below.
 
   * This site
 
-    * [Advanced Settings](##markdown-header-advanced-settings)
+    * [Advanced Settings](#markdown-header-advanced-settings)
     * Where is my meta-data?
 
   * Other sites
@@ -31,7 +31,7 @@ After you've done that, you can read more about the configuration etc. below.
     * [Thinking process](Thinking_process)
     * [Troubleshooting](troubleshooting)
 
-## Advanced Settings
+# Advanced Settings
 
 Until now you were running on the default configuration of the newscrawler.
 You should already receive decent results on crawling the pages.
