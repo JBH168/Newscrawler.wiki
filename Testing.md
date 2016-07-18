@@ -159,9 +159,12 @@ The database was tested for robustness in the event of erroneous input.
 
 The following inputs were used, in place of various attributes, for injection handling:
 
-"drop table CurrentVersions;" 
-"alter table CurrentVersions AUTO_INCREMENT = 1;"
-"rename table CurrentVersions to Fail;"
+- "drop table CurrentVersions;" 
+
+- "alter table CurrentVersions AUTO_INCREMENT = 1;"
+
+- "rename table CurrentVersions to Fail;"
+
 
 All of these would result in catastrophic inconsistencies in the database. The results of all tests were the same - the inputs were interpreted as String, and not as SQL statements.
 
