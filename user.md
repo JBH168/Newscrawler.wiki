@@ -4,7 +4,8 @@ Hey there.
 
 First of all you should get the project running. Therefore read one of the following guides:
 
- * [Setup guide](setup)
+ * [Advanced but short](basic_setup)
+ * [Not so advanced and detailed](Setup)
 
 Now, after you've done that, you should be able to get this thing running.
 
