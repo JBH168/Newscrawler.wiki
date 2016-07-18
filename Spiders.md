@@ -2,7 +2,7 @@
 
 This page informs you about the available spiders and when they should be used.
 
-The default spider is set in the config file's section Crawler, which to date is the [RecursiveCrawler](file_recursive_crawler).
+The default spider is set in the config file's section Crawler, which to date is the [RecursiveCrawler](recursive_crawler).
 
 ## [Download](project_files/download_crawler)
 
