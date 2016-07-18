@@ -225,7 +225,7 @@ so if you add multiple sites, the whole file looks like this:
 }
 ```
 
-For more configuration options, take a look at the bottom of the page, [here](Configuration.md).
+For more configuration options, take a look [here](Configuration.md).
 
 ## 9. Starting the crawler
 
