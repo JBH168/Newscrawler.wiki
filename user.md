@@ -13,7 +13,7 @@ After you've done that, you can read more about the configuration etc. below.
 
   * This site
 
-    * [Advanced Settings](#markdown-header-Advanced-Settings)
+    * [Advanced Settings](#markdown-header-advanced-settings)
     * Where is my meta-data?
 
   * Other sites
