@@ -19,7 +19,7 @@ Now, after you've done that, you should be able to get this thing running.
 
     * [Home](Home)
     * [Basic setup](basic_setup)
-    * [Setailed setup](Setup)
+    * [Detailed setup](Setup)
     * [Configuration](Configuration)
     * [Database system](database_system)
     * [IDE](ide)
