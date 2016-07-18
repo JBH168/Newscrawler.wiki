@@ -2,7 +2,7 @@
 
 Hey there.
 
-First of all you should get the project running. Therefore read the following guide:
+First of all you should get the project running. Therefore read one of the following guides:
 
  * [Setup guide](setup)
 
