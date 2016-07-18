@@ -1,5 +1,6 @@
 # Thinking Process
 
+## Table of contents
 [TOC]
 
 ## Introduction
