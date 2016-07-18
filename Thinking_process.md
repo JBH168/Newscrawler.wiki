@@ -14,7 +14,7 @@ We decided to use scrapy as our crawling framework, because it fits the project'
 
 ## Second decision: Heuristics for detection of articles
 For the recent state and the background see:
-[Article Identification](file_newscrawler_helper_classes_heuristics)
+[Article Identification](article-recognisation heuristics)
 
 ## Third decision: Output system
 
