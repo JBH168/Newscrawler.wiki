@@ -1,5 +1,7 @@
 # Thinking Process
 
+[TOC]
+
 ## Introduction
 This document aims to visualize the project's thinking process:
 Why did we decide for or against one or another option?
