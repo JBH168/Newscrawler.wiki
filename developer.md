@@ -1,7 +1,7 @@
 # I am a developer
 
 Hey there!
-Likewise as the user, you should get the project running at first:
+Likewise as the [user](user), you should get the project running at first:
 Therefore we have two guides offered to you:
 
  * [Advanced but short](basic_setup)
