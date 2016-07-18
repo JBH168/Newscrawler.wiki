@@ -48,4 +48,4 @@ For accessing the data directly, you should use a MySQL-application like [dbeave
 
 ## [Developer?](developer)
 
-[It seems that you are not a developer. But we still encourage you to read also the developer docs to learn more how the crawlers and internals work.](developer)
+We encourage you to read the [developer](developer) docs to learn more about how the crawler and internals work.
