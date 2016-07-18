@@ -2,7 +2,7 @@
 
 Hey there!
 Likewise as the [user](user), you should get the project running at first:
-Therefore we have two guides offered to you:
+Therefore we offer you two guides:
 
  * [Advanced but short](basic_setup)
  * [Not so advanced and detailed](Setup)
