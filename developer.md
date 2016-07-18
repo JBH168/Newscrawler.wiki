@@ -11,18 +11,7 @@ Therefore we offer you two guides:
 
   * This site
 
-    * [TOC]
-
-    * Configuration
-    * Program flow
-
-      * Starting the crawler
-      * Scrapy - Spiders
-      * Heuristics
-      * Scrapy - Pipelines
-
-    * Files
-    * Classes
+    [TOC]
 
   * Other sites
 
