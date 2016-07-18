@@ -1,8 +1,8 @@
 # I am a developer
 
 Hey there!
-As the user, you should get the project running at first:
-Therefore we have to guides offered to you:
+Likewise as the user, you should get the project running at first:
+Therefore we have two guides offered to you:
 
  * [Advanced but short](basic_setup)
  * [Not so advanced and detailed](Setup)
