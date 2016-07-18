@@ -42,7 +42,7 @@ Therefore we have to guides offered to you:
 Okay. As of now, you should have the program running.
 If you want to edit the source, you should take a look at all the configuration possibilities. Therefore take a look [here](Configuration) and in the files (`input_data.json` and `newscrawler.cfg`).
 
-In general, the default-configuration for all sites is locadet in the `newscrawler.cfg` but many options can be overwritten for each site in the `input_data.json`
+In general, the default-configuration for all sites is locaded in the `newscrawler.cfg` but many options can be overwritten for each site in the `input_data.json`
 
 ## Program flow
 
