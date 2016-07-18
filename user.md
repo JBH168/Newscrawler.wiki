@@ -42,7 +42,7 @@ For advanced settings, the following things are important for you:
 ## Where is my meta-data?
 
 Your meta-data is saved in a MySQL-database, set in the config.
-It is saved using the structure explained [database_system](database_system).
+It is saved using the structure explained [here](database_system).
 For accessing the data directly, you should use a MySQL-application like [dbeaver](http://dbeaver.jkiss.org/download/) using the same credentials as set in the newscrawler.cfg.
 
 ## [Developer?](developer)
