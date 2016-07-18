@@ -14,8 +14,8 @@ After you've done that, you can read more about the configuration etc. below.
   * This site
 
     * [Advanced Settings](#markdown-header-advanced-settings)
-    * [Where is my meta-data?](#markdown-header-where-is-my-meta-data?)
-    * [Developer?](#markdown-header-developer?)
+    * [Where is my meta-data?](#markdown-header-where-is-my-meta-data)
+    * [Developer?](#markdown-header-developer)
 
   * Other sites
 
