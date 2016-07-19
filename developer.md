@@ -10,9 +10,10 @@ Therefore we offer you two guides:
 ## Table of contents
 
   * This site:
-
-
-[TOC]
+    * [Configuration](#markdown-header-configuration)
+    * [Program flow](#markdown-header-program-flow)
+    * [Files](#markdown-header-files)
+    * [Classes](#markdown-header-classes)
 
   * Other sites
 
