@@ -68,6 +68,7 @@ Heuristics can be enabled and disabled per site, also how heuristics work can be
 Heuristics must return a boolean, a string, an int or a float.
 For each heuristic a value can be set, that must be matched.
 More background information about the heuristics can be found [here](project_files/newscrawler_helper_classes_heuristics).
+
 For further documentation, [read the configuration](Configuration).
 
 ### Scrapy - Pipelines
