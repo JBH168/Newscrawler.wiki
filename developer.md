@@ -13,8 +13,7 @@ Therefore we offer you two guides:
     * [Configuration](#markdown-header-configuration)
     * [Program flow](#markdown-header-program-flow)
     * [Files](#markdown-header-files)
-    * [Classes](#markdown-header-classes)  
-  
+    * [Classes](#markdown-header-classes)
 
   * Other sites
     * [Home](Home)
