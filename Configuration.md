@@ -1,5 +1,7 @@
 # Configuring the newscrawler
+
 [TOC]
+
 The newscrawler has extensive configuration possibilites.
 The newscrawler needs two configuration files:
 
