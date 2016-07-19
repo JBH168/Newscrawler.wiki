@@ -1,6 +1,6 @@
 # Heuristics for article detection
 
-This project file about the heuristics helper class corresponds to the [[Heuristics]-Section of the Configuration page](Configuration#markdown-header-heuristics-section)
+This project file about the heuristics helper class corresponds to the [[Heuristics]-Section of the Configuration page](./Configuration#markdown-header-heuristics-section).
 
 The goal of the heuristics is to detect whether a site is a news-article or not.
 
