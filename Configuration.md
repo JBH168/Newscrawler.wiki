@@ -1,5 +1,6 @@
 # Configuring the newscrawler
 
+##Table of Contents
 [TOC]
 
 The newscrawler has extensive configuration possibilites.
