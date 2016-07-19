@@ -37,7 +37,7 @@ __Idea:__ A website must contain `<meta property="og:type" content="article">`.
 
 __Implementation:__ Return True if `og:type` is `article`, otherwise False.
 
-__Outcome:__ In fact, every news-website uses this "tagging". So this is a minimum requirement. The problem is, that some websites also tag news-category-sites as single articles. For example http://www.zeit.de/kultur/literatur/index is tagged as article, but is not an article. These site still must be filtered out.
+__Outcome:__ In fact, every news-website uses this "tagging". So this is a minimum requirement. The problem is, that some websites also tag news-category-sites as single articles. For example http://www.zeit.de/kultur/literatur/index is tagged as article, but is not an article. These sites must still be filtered out.
 
 ## linked_headlines
 
