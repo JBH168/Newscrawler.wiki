@@ -8,12 +8,14 @@ Therefore we offer you two guides:
  * [Not so advanced and detailed](Setup)
 
 ## Table of contents
-
+ 
   * This site:
     * [Configuration](#markdown-header-configuration)
     * [Program flow](#markdown-header-program-flow)
     * [Files](#markdown-header-files)
     * [Classes](#markdown-header-classes)
+  
+  
 
   * Other sites
     * [Home](Home)
