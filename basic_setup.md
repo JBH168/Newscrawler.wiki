@@ -15,6 +15,7 @@ Dependencies:
  * [Python MySQL-Connector](https://dev.mysql.com/downloads/connector/python/) ([Installation guide](https://dev.mysql.com/doc/connector-python/en/connector-python-installation.html))
  * [MariaDB](https://mariadb.org/) ([Installation guide](https://mariadb.com/kb/en/mariadb/binary-packages/)) or [MySQL-Server](https://dev.mysql.com/downloads/mysql/) ([Installation guide](https://dev.mysql.com/doc/refman/5.7/en/installing.html))
  * [pip: future](https://pypi.python.org/pypi/future)
+ * [pip: hjson](https://hjson.org/)
 
 After installing these dependencies:
 

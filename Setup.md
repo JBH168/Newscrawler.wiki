@@ -78,7 +78,9 @@ Afterwards an installation dialogue should appear where the root-password will b
 
 ## 5. Installing dependencies
 
-* [Scrapy Website](http://scrapy.org/)
+* [pip: scrapy](http://scrapy.org/)
+* [pip: future](https://pypi.python.org/pypi/future)
+* [pip: hjson](https://hjson.org/)
 
 The newscrawler is based on scrapy which is a crawler-framework for python.
 To install scrapy execute:
@@ -91,6 +93,12 @@ Because the newscrawler is able to run with Python 2 and Python 3, the package `
 
 ```sh
 $ pip install future
+```
+
+So ["Human Readable JSON"](https://hjson.org/) can be used instead of normal JSON (JSON is valid HJSON), `hjson` needs to be installed:
+
+```sh
+$ pip install hjson
 ```
 
 ## 6. Installing the newscrawler
