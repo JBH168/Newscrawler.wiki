@@ -78,7 +78,7 @@ Afterwards an installation dialogue should appear where the root-password will b
 
 ## 5. Installing dependencies
 
-* [pip: scrapy](http://scrapy.org/)
+* [pip: Scrapy](http://scrapy.org/)
 * [pip: future](https://pypi.python.org/pypi/future)
 * [pip: hjson](https://hjson.org/)
 

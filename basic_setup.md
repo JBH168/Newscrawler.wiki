@@ -11,11 +11,11 @@ __This Crawler is written in Python 2.7 and depends on the current (1.1) Version
 
 Dependencies:
 
- * [Scrapy 1.1](http://scrapy.org) ([Installation guide](http://doc.scrapy.org/en/1.1/intro/install.html))
- * [Python MySQL-Connector](https://dev.mysql.com/downloads/connector/python/) ([Installation guide](https://dev.mysql.com/doc/connector-python/en/connector-python-installation.html))
- * [MariaDB](https://mariadb.org/) ([Installation guide](https://mariadb.com/kb/en/mariadb/binary-packages/)) or [MySQL-Server](https://dev.mysql.com/downloads/mysql/) ([Installation guide](https://dev.mysql.com/doc/refman/5.7/en/installing.html))
+ * [pip: Scrapx](http://scrapy.org) ([Installation guide](http://doc.scrapy.org/en/1.1/intro/install.html))
+ * [pip: mysql-connector-python, pip: MySQL-python](https://dev.mysql.com/downloads/connector/python/) ([Installation guide](https://dev.mysql.com/doc/connector-python/en/connector-python-installation.html))
  * [pip: future](https://pypi.python.org/pypi/future)
  * [pip: hjson](https://hjson.org/)
+ * [MariaDB](https://mariadb.org/) ([Installation guide](https://mariadb.com/kb/en/mariadb/binary-packages/)) or [MySQL-Server](https://dev.mysql.com/downloads/mysql/) ([Installation guide](https://dev.mysql.com/doc/refman/5.7/en/installing.html))
 
 After installing these dependencies:
 
