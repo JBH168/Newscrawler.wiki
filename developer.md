@@ -30,6 +30,7 @@ Therefore we offer you two guides:
     * [Thinking process](Thinking_process)
     * [Troubleshooting](troubleshooting)
     * [Demo Crawls](Demo Crawls)
+    * [Bottlenecks](Bottlenecks)
 
 ## Configuration
 
