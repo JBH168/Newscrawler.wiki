@@ -1,10 +1,10 @@
 Documentation of some demo crawls.
 
 ### System 1 ###
-**System**:
-OS: Windows 10, 64 bit
-CPU: Intel Core i7-3612QM (4x 2.1 GHz)
-RAM: 8 GB
+**System**:  
+OS: Windows 10, 64 bit  
+CPU: Intel Core i7-3612QM (4x 2.1 GHz)  
+RAM: 8 GB  
 Terminal: Bash on Ubuntu on Windows
 
 **Network**: 1&1 - 16k down, 1k up
@@ -27,9 +27,9 @@ Version: 2a89860556d929ea9728a9c6cc06670578063f56
 
 
 ### System 2 ###
-**System**:
-OS: Debian GNU/Linux 8
-CPU: Intel(R) Xeon(R) CPU E5-2640 v3 @ 2.60GHz
+**System**:  
+OS: Debian GNU/Linux 8  
+CPU: Intel(R) Xeon(R) CPU E5-2640 v3 @ 2.60GHz  
 RAM: 16 GB
 
 **Network**: University of Konstanz's Network via LAN
