@@ -9,7 +9,7 @@ The newscrawler needs two configuration files:
 An ([ConfigParser-parsable](https://docs.python.org/2/library/configparser.html))
 cfg file and a [human readable](http://hjson.org/) JSON-Input-File.
 
-The default location of the files is in the root-folder of the project, the cfg-file is by default named `newscrawler.cfg` and the input-JSON-file is called `input_data.json`.
+The default location of the files is in the root-folder of the project, the cfg-file is by default named `newscrawler.cfg` and the input-JSON-file is called `input_data.hjson`.
 Executing the crawler with another cfg-file is possible by passing the cfg-file-location as first argument:
 
 ```
@@ -219,7 +219,7 @@ Default: `relative_to_start_processes_file = True`
 
 The location of the `input_data.hjson` file.
 
-Default: `URLInput = ./input_data.hjson`
+Default: `url_input = ./input_data.hjson`
 
 #### `local_data_directory ` (string)
 
