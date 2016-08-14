@@ -109,6 +109,22 @@ All tests passed with the expected results.
 
 ### [Heuristics]
 
+The linked_headlines and self_linked_headlines tests are based on a test-dataset.
+Therefore the dataset was created from multiple sites with following specifications:
+
+ * Sitemap is existent, only containing real articles
+ * og_type tagging is wrong (non-articles are also declared as articles)
+
+Then we ran a recursive crawler only with the `og_type`-heuristic enabled. Also we ran - at the same time on the same site - a sitemap crawler.
+
+We saved the `linked_headlines`-, `self_linked_headlines`-values as well as the URL's of the articles.
+Then we checked for all values between 1% and 99% for the false positives and false negatives:
+
+ * false positives: A non-article detected as article by the heuristic
+ * false negatives: An article detected as non-article by the heuristic
+
+Then we added the percentage of false positives and false negatives. The values with the lowest percentage were used as "best values" for the heuristics.
+
 ### [Files]
 
 all tests with
