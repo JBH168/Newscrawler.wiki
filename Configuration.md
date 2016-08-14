@@ -253,7 +253,7 @@ A list of options can be found [here](http://doc.scrapy.org/en/1.1/topics/settin
 
 
 
-## input_data.json
+## input_data.hjson
 
 This file contains the urls of the sites where the crawers should start from.
 In this file you can set site-specific settings, e.g. which heuristic should be used on which site.
