@@ -1,6 +1,6 @@
 # Configuring the newscrawler
 
-##Table of Contents
+## Table of Contents
 [TOC]
 
 The newscrawler has extensive configuration possibilites.
@@ -72,41 +72,11 @@ string_string_True = "True" # This would become a string as well. The quotation-
 
 The general-section provides some general settings, not bound to a specific part of the newscrawler.
 
-#### `logformat` (string)
+#### `python_command` (string)
 
-The logformat-options sets the formatting of the logging-system of the crawler.
-It's a string which may contain [these LogRecord interpolation attributes](https://docs.python.org/2/library/logging.html#logrecord-attributes).
+The python-command for executing other python programs from the command line.
 
-Default: `logformat = [%(name)s:%(lineno)d|%(levelname)s] %(message)s`
-
-*It is planned, that the newscrawler uses the scrapy-logging instead of its own one, so this option may move to the Scrapy-section soon*
-
-#### `loglevel` (string)
-
-This section sets the log-level of the crawler.
-Lower levels will output higher errors as well.
-
-| Name     | Level |
-|----------|-------|
-| CRITICAL |    50 |
-| ERROR    |    40 |
-| WARNING  |    30 |
-| INFO     |    20 |
-| DEBUG    |    10 |
-| NOTSET   |     0 |
-
-Default: `loglevel = DEBUG`
-
-*It is planned, that the newscrawler uses the scrapy-logging instead of its own one, so this option may move to the Scrapy-section soon.*
-
-#### `RelativeToInitial` (bool)
-
-This option decides where the data-dir and other files are located / should be created.
-
-If these should be located relative to the initial.py this option should be True, otherwise it will be located relative to the configuration-file.
-
-Default: `RelativeToInitial = True`
-
+Default: `python_command = python`
 
 ### `[Crawler]`-section
 
@@ -114,39 +84,75 @@ The crawler section provides the default-settings for all sites.
 These settings can often be overwritten per site in the `input_data.json`.
 For further information check the documentation of the `input_data.json` below this chapter on this site.
 
-#### `SavePath` (string)
+#### `default` (string)
 
-The savepath of the files which will be downloaded. The save-path provides many the following interpolation options:
+The default crawler to be used.
+Possibilities: RecursiveCrawler, RecursiveSitemapCrawler, RssCrawler, SitemapCrawler
 
-| Interpolation-String                | Meaning                                                                                                                                                                                                                                                                                                                                                              |
-|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `%time_downloaded(<code>)`          | Current time at download. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                                 |
-| `%time_execution(<code>)`           | The time, when the crawler-execution was started. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                |
-| `%timestamp_download`               | Current time at download (unix-timestamp).                                                                                                                                                                                                                                                                                                                           |
-| `%timestamp_execution`              | The time, when the crawler-execution was started (unix-timestamp).                                                                                                                                                                                                                                                                                                   |
-| `%domain`                           | The domain of the crawled file not containing any subdomains (not including www as well)                                                                                                                                                                                                                                                                             |
-| `%md5_domain(<size>)`               | First `<size>` chars of md5 hash of %domain.                                                                                                                                                                                                                                                                                                                           |
-| `%full_domain`                      | The domain including subdomains.                                                                                                                                                                                                                                                                                                                                     |
-| `%url_directory_string(<size>)`     | The first `<size>` chars of the directories on the server (e.g. `http://panamapapers.sueddeutsche.de/articles/56f2c00da1bb8d3c3495aa0a/` would evaluate to `articles_56f2c00da1bb8d3c3495aa0a`, but stripped to `<size>` chars), no filename                                                                                                                             |
-| `%md5_url_directory_string(<size>)` | First `<size>` chars of md5 hash of %url_directory_string(<size>) |
-| `%url_file_name(<size>)`            | First `<size>` chars of the file name (without type) on the server (e.g. `http://www.spiegel.de/wirtschaft/soziales/ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466.html` would evaluate to `ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466`, stripped to <size> chars). No filenames (indexes) will evaluate to index. |
-| `%md5_url_file_name(<size>)`        | First `<size>` chars of md5 hash of %url_file_name.                                                                                                                                                                                                                                                                                                                    |
-| `%max_url_file_name`                | First x chars of %url_file_name, so the entire savepath has a length of the max possible length for a windows file system (260 characters - 1 `<NUL>`).                                                                                                                                                                                                                |
+[Explained here](https://bitbucket.org/sciplore/ccolon_newscrawler/wiki/Spiders)
 
-Default: `./data/%time_execution(%Y)/%time_execution(%m)/%time_execution(%d)/%domain/%max_url_file_name.html`
+Default: `default = SitemapCrawler`
 
-#### `SitemapAllowSubdomains` (boolean)
 
-*This will only be checked if* `Sitemap = True`.
-Search for sitemaps on subdomains and crawl them as well.
+#### `fallbacks` (dict containing strings)
 
-Default: `SitemapAllowSubdomains = True`
+All crawlers offering a checking first check if they work on the specified site. If a site fails this check, the fallback will be checked. If the site also fails the check, the fallback of the fallback will be used.
 
-#### `IgnoreSubdomains` (boolean)
+This variable defines the fallbacks for the crawler in a dict. The key is the failing crawler and the value is the fallback-crawler.
 
-Ignore crawls on subdomains of the given url.
+Default: 
 
-Default: `IgnoreSubdomains = True`
+```
+fallbacks = fallbacks = {
+    "RssCrawler": None,
+    "RecursiveSitemapCrawler": "RecursiveCrawler",
+    "SitemapCrawler": "RecursiveCrawler",
+    "RecursiveCrawler": None,
+    "Download": None
+    }
+```
+
+#### `hours_to_pass_for_redownload_by_rss_crawler` (int)
+
+RSS-Crawlers are often run as a daemon. So if a site remains a long time in the RSS-file and should not downloaded for a specified amount of time, this time can be set here.
+
+Default: `hours_to_pass_for_redownload_by_rss_crawler = 6`
+
+#### `number_of_parallel_crawlers` (int)
+
+The number of threads to start. Every thread downloads one site. As soon as one thread terminates, the next site will be downloaded until finished.
+
+Default: `number_of_parallel_crawlers = 5`
+
+#### `number_of_parallel_daemons` (int)
+
+The number of daemons to run. Every daemon is another thread, but running in a loop. As soon as one daemon terminates, the next site in the queue will be started.
+
+This is additional to `number_of_parallel_crawlers`.
+
+Default: `number_of_parallel_daemons = 10``
+
+#### `ignore_file_extensions` (string)
+
+URLs which end on any of the following file extensions are ignored for recursive crawling
+
+Default: `ignore_file_extensions = "(pdf)|(docx?)|(xlsx?)|(pptx?)|(epub)|(jpe?g)|(png)|(bmp)|(gif)|(tiff)|(webp)|(avi)|(mpe?g)|(mov)|(qt)|(webm)|(ogg)|(midi)|(mid)|(mp3)|(wav)|(zip)|(rar)|(exe)|(apk)|(css)"`
+
+#### `ignore_regex` (string)
+
+URLs which match the following regex are ignored for recursive crawling.
+
+Default: `ignore_regex = ""`
+
+
+#### `sitemap_allow_subdomains` (bool)
+
+Crawl the sitemaps of subdomains (if sitemap is enabled)
+If True, any SitemapCrawler will try to crawl on the sitemap of the given domain including subdomains instead of a domain's main sitemap.
+e.g. if True, a SitemapCrawler to be started on https://blog.zeit.de will try to crawl on the sitemap listed in http://blog.zeit.de/robots.txt. If not found, it will fall back to the False setting.
+if False, a SitemapCrawler to be started on https://blog.zeit.de will try to crawl on the sitemap listed in http://zeit.de/robots.txt
+
+Default: `sitemap_allow_subdomains = True`
 
 
 ### `[Heuristics]`-Section
@@ -190,7 +196,7 @@ Example: `(og_type or linked_headlines) and not is_from_subdomain`
 #### `min_headlines_for_linked_test` (int)
 
 This option is for the `linked_headlines`-heuristic.
-It cannot be overwritten by `input_data.json`.
+It cannot be overwritten by `input_data.hjson`.
 
 The heuristic `linked_headlines` checks for the ratio of headlines containing a link and headlines on a site.
 This option disables the heuristic (and let sites automatically pass the test) if these sites have less than this number of headlines on the site.
@@ -202,12 +208,48 @@ Default: `min_headlines_for_linked_test = 5`
 
 This section contains links to files needed to run the crawler.
 
-#### `URLInput` (string)
+#### `relative_to_start_processes_file` (bool)
 
-The location of the `input_data.json` file.
+Paths: toggles relative paths to be relative to the start_processes.py script (True) or relative to this config file (False)
+This does not work for this config's 'Scrapy' section which is always relative to the dir the start_processes.py script is called from
 
-Default: `URLInput = ./input_data.json`
+Default: `relative_to_start_processes_file = True`
 
+#### `url_input` (string)
+
+The location of the `input_data.hjson` file.
+
+Default: `URLInput = ./input_data.hjson`
+
+#### `local_data_directory ` (string)
+
+The savepath of the files which will be downloaded. The save-path provides many the following interpolation options:
+
+| Interpolation-String                | Meaning                                                                                                                                                                                                                                                                                                                                                              |
+|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `%time_downloaded(<code>)`          | Current time at download. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                                 |
+| `%time_execution(<code>)`           | The time, when the crawler-execution was started. Will be replaced with `strftime(<code>)` where `<code>` is a string, further explained [here](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).                                                                                                                                                |
+| `%timestamp_download`               | Current time at download (unix-timestamp).                                                                                                                                                                                                                                                                                                                           |
+| `%timestamp_execution`              | The time, when the crawler-execution was started (unix-timestamp).                                                                                                                                                                                                                                                                                                   |
+| `%domain`                           | The domain of the crawled file not containing any subdomains (not including www as well)                                                                                                                                                                                                                                                                             |
+| `%appendmd5_domain(<size>)`         | appends the md5 to %domain(<<size> - 32 (md5 length) - 1 (_ as separator)>) if domain is longer than <size>                                                                                                                                                                                                                                                                                                                          |
+| `%md5_domain(<size>)`               | First `<size>` chars of md5 hash of %domain.                                                                                                                                                                                                                                                                                                                           |
+| `%full_domain`                      | The domain including subdomains.                                                                                                                                                                                                                                                                                                                                     |
+| `%url_directory_string(<size>)`     | The first `<size>` chars of the directories on the server (e.g. `http://panamapapers.sueddeutsche.de/articles/56f2c00da1bb8d3c3495aa0a/` would evaluate to `articles_56f2c00da1bb8d3c3495aa0a`, but stripped to `<size>` chars), no filename                                                                                                                             |
+| `%md5_url_directory_string(<size>)` | First `<size>` chars of md5 hash of %url_directory_string(<size>) |
+| `%url_file_name(<size>)`            | First `<size>` chars of the file name (without type) on the server (e.g. `http://www.spiegel.de/wirtschaft/soziales/ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466.html` would evaluate to `ttip-dokumente-leak-koennte-ende-der-geheimhaltung-markieren-a-1090466`, stripped to <size> chars). No filenames (indexes) will evaluate to index. |
+| `%md5_url_file_name(<size>)`        | First `<size>` chars of md5 hash of %url_file_name.                                                                                                                                                                                                                                                                                                                    |
+| `%max_url_file_name`                | First x chars of %url_file_name, so the entire savepath has a length of the max possible length for a windows file system (260 characters - 1 `<NUL>`).                                                                                                                                                                                                                |
+
+Default: `local_data_directory = ./data/%time_execution(%Y)/%time_execution(%m)/%time_execution(%d)/%appendmd5_full_domain(32)/%appendmd5_url_directory_string(60)_%appendmd5_max_url_file_name_%timestamp_download.html`
+
+#### `format_relative_path`
+
+Toggles whether leading './' or '.\' from above local_data_directory should be removed when saving the path into the Database
+
+True: `./data` would become `data`
+
+Default: `format_relative_path = True`
 
 ### `[Database]`-Section
 
