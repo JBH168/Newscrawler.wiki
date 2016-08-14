@@ -7,27 +7,27 @@ The newscrawler has extensive configuration possibilites.
 The newscrawler needs two configuration files:
 
 An ([ConfigParser-parsable](https://docs.python.org/2/library/configparser.html))
-cfg file and a JSON-Input-File.
+cfg file and a [human readable](http://hjson.org/) JSON-Input-File.
 
 The default location of the files is in the root-folder of the project, the cfg-file is by default named `newscrawler.cfg` and the input-JSON-file is called `input_data.json`.
 Executing the crawler with another cfg-file is possible by passing the cfg-file-location as first argument:
 
 ```
-$ python2.7 ./initial.py ../../another_newscrawler.cfg
+$ python ./initial.py ../../another_newscrawler.cfg
 ```
 
-The location of the `input_data.json` file can be changed in the cfg-file.
+The location of the `input_data.hjson` file can be changed in the cfg-file.
 The section `[Files]` provides an option called `URLInput` for doing so.
 So if the JSON-filepath needs to be changed, the config-file needs to contain something like this:
 
 ```
 [Files]
-URLInput = ../../another_input_data.json
+url_input = ../../another_input_data.json
 ```
 
 # The configuration-files
 
-As mentioned before, the newscrawler needs two configuration-files, by default called `newscrawler.cfg` and `input_data.json`, both located in the root-dir.
+As mentioned before, the newscrawler needs two configuration-files, by default called `newscrawler.cfg` and `input_data.hjson`, both located in the root-dir.
 
 ## newscrawler.cfg
 
@@ -81,8 +81,8 @@ Default: `python_command = python`
 ### `[Crawler]`-section
 
 The crawler section provides the default-settings for all sites.
-These settings can often be overwritten per site in the `input_data.json`.
-For further information check the documentation of the `input_data.json` below this chapter on this site.
+These settings can often be overwritten per site in the `input_data.hjson`.
+For further information check the documentation of the `input_data.hjson` below this chapter on this site.
 
 #### `default` (string)
 
@@ -103,7 +103,7 @@ This variable defines the fallbacks for the crawler in a dict. The key is the fa
 Default: 
 
 ```
-fallbacks = fallbacks = {
+fallbacks = {
     "RssCrawler": None,
     "RecursiveSitemapCrawler": "RecursiveCrawler",
     "SitemapCrawler": "RecursiveCrawler",
@@ -181,7 +181,7 @@ The value can - depending on the heuristic - be bool, string, int, float.
 
 Available heuristics are methods in the class `heuristics` in the file `./newscrawler/helper_classes/heuristics.py`.
 
-Default: `enabled_heuristics = {"og_type": True, "linked_headlines": "<=0.5"}`
+Default: `enabled_heuristics = {"og_type": True, "linked_headlines": "<=0.65", "self_linked_headlines": "<=0.56"}`
 
 #### `pass_heuristics_condition` (string)
 
@@ -191,7 +191,7 @@ After all heuristics are tested and returned `True` or `False`, this condition w
 
 So it is possible to combine heuristics that must match together and not every condition has to return `True`.
 
-Example: `(og_type or linked_headlines) and not is_from_subdomain`
+Default: `og_type and (self_linked_headlines or linked_headlines) `
 
 #### `min_headlines_for_linked_test` (int)
 
