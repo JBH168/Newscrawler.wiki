@@ -302,7 +302,7 @@ In this file you can set site-specific settings, e.g. which heuristic should be 
 
 The format of this JSON-file looks like this (and pay attention: This is JSON, not python. So booleans are `true` and `false`, not `True` and `False`):
 
-```js
+```
 # This is a HJSON-File, so comments and so on can be used!
 # Furthermore this is first of all the actual config file, but as default just filled with examples.
 {
