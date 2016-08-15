@@ -27,7 +27,7 @@ Just add some part of the trap urls name to the `newscrawler.cfg`:
 ```
 # urls which match the following regex are ignored for recursive crawling
 # default: ""
-ignore_regex = "?temp"
+ignore_regex = ""
 ```
 
 For more information on how to avoid getting banned, read the [Scrapy docs](http://doc.scrapy.org/en/latest/topics/practices.html#avoiding-getting-banned) or search the web.
