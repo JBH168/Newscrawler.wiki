@@ -31,6 +31,7 @@ Therefore we offer you two guides:
     * [Troubleshooting](troubleshooting)
     * [Demo Crawls](Demo Crawls)
     * [Bottlenecks](Bottlenecks)
+    * [Anti-crawling Issues](anti-crawling-issues)
 
 ## Configuration
 
