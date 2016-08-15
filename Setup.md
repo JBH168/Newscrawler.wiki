@@ -15,16 +15,16 @@ So for example all `apt-get`-commands must be replaced with the correct command 
 
 For some commands `sudo` may be required.
 
-If both versions of Python (Version 2 and Version 3) are installed, pay attention on always invoking the correct command for python2.
-For example on Ubunut it is `python` and `pip` but on Arch it is `python2` and `pip2`. Here, always `python` and `pip` will be used.
+If both versions of Python (Version 2 and Version 3) are installed, pay attention on always invoking the correct command for python 2 or python 3, depending on the version you want to run the tool with.
+For example on Ubuntu it is `python` and `pip` but on Arch it is `python2` and `pip2`. Here, always `python` and `pip` will be used.
 
 ## 1. Installing Python 2.7.8
 
  * [Python Website](https://www.python.org/download/releases/2.7.8/)
 
-To run the newscrawler, first of all python 2.7.* is required.
+To run the newscrawler, first of all python 2.7.* or higher is required.
 
-On some distributions (e.g. Ubuntu) the python 2.7 package is just called _python_. On other distributions (e.g. Arch) the python 2.7 package is called _python2_ and when installing _python_, python 3 will be installed. So keep an eye on that.
+On some distributions (e.g. Ubuntu) the python 2.7 package is just called _python_. On other distributions (e.g. Arch) the python 2.7 package is called _python2_ and when installing _python_, python 3 will be installed. So keep an eye on that for the version you want to install.
 
 ```sh
 $ apt-get install python
