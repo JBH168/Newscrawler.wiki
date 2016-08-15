@@ -1,9 +1,10 @@
 This page lists some potential bottlenecks.
 
 You basically have three systems when running this tool:
-1. This crawler
-2. The database system (db)
-3. The website's host you're crawling
+
+ 1. This crawler
+ 2. The database system (db)
+ 3. The website's host you're crawling
 
 All of these three systems or the network connection in between may be a bottleneck. In the following, only the former two systems will be addressed, since there isn't much we can do about latter one.
 
