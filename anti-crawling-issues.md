@@ -15,6 +15,9 @@ CONCURRENT_REQUESTS_PER_DOMAIN=4
 ```
 in the `newscrawler.cfg` to 40, zeit.de could not handle the high number or requests and blocked our IP for 24h.
 
+## What is the current state? ##
+
+The good news is:
 With the right settings, we were never experiencing issues again. 
 
 For the case that such a trap of ?temp-pages would occur again in the future, we implemented a filter for urls.
