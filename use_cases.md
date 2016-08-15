@@ -4,7 +4,14 @@ This article explains how to use the crawler in the two most common cases:
 ## 1. Initial Crawl ##
 The aim of the initial crawl is to retrieve all news-articles of the server.
 
-To do so, fill the `input_data.hjson` with your url's. If you want, you can overwrite the default heuristics as described in the [`input_data.hjson`-Section of the Configuration page](Configuration#markdown-header-input_datahjson).
+To do so, fill the `input_data.hjson` with your url's. If you want, you can overwrite the default heuristics or crawler as described in the [`input_data.hjson`-Section of the Configuration page](Configuration#markdown-header-input_datahjson).
 
 ## 2. Extend with new articles ##
-This Use Case explains how to keep the crawled articles updated with those that are published.
+This Use Case explains how to keep the crawled articles updated with those that are published lately.
+
+To download only the latest articles, the RSS-Crawler should be used. It is designed as a daemon, which means that the RSS-Crawler downloads the feed of the page and is sleeping afterwards to repeat crawling after a specific time.
+
+Just change the default crawler to RssCrawler in the `newscrawler.cfg`-file as described in the [[Crawler]-section of the Configuration page](Configuration#markdown-header-crawler-section).
+This allows crawling all url's whose crawler is not overwritten in `input_data.hjson` with the RSS-Crawler.
+
+For more information about our RSS Crawler see [here](project_files/rss_crawler).
