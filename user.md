@@ -32,6 +32,7 @@ After you've done that, you can read more about the configuration, use cases etc
     * [Testing](Testing)
     * [Thinking process](Thinking_process)
     * [Troubleshooting](troubleshooting)
+    * [Anti-crawling Issues](anti-crawling-issues)
 
 ## Advanced Settings
 
