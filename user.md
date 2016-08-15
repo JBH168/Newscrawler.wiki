@@ -7,13 +7,14 @@ First of all you should get the project running. Therefore read one of the follo
  * [Advanced but short](basic_setup)
  * [Not so advanced and detailed](Setup)
 
-After you've done that, you can read more about the configuration etc. below.
+After you've done that, you can read more about the configuration, use cases etc. below.
 
 ## Table of contents
 
   * This site
 
     * [Advanced Settings](#markdown-header-advanced-settings)
+    * [Use Cases](#markdown-header-use-cases)
     * [Where is my meta-data?](#markdown-header-where-is-my-meta-data)
     * [Developer?](#markdown-header-developer)
 
@@ -40,6 +41,10 @@ For advanced settings, the following things are important for you:
 
  * [Configuration](Configuration): This contains how to configure the newscrawler.cfg **and** input_data.json
  * [Spiders](Spiders): For crawling, so called spiders are used. You can set for every site a spider-type. But you should know, what which spider does.
+
+## Use Cases ##
+
+The two most common use cases, starting an initial crawl and extend it with new articles, are explained [in this article](use_cases).
 
 ## Where is my meta-data?
 
