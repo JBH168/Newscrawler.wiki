@@ -30,6 +30,6 @@ Just add some part of the trap urls name to the `newscrawler.cfg`:
 ignore_regex = ""
 ```
 
-For more information on how to avoid getting banned, read the [Scrapy docs](http://doc.scrapy.org/en/latest/topics/practices.html#avoiding-getting-banned) or search the web.
+If you are experiencing any other anti-crawling issues, read the [Scrapy docs](http://doc.scrapy.org/en/latest/topics/practices.html#avoiding-getting-banned) or search the web to find a solution for it.
 
 
