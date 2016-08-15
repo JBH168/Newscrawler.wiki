@@ -17,7 +17,7 @@ in the `newscrawler.cfg` to 40, zeit.de could not handle the high number or requ
 
 ## What is the current state? ##
 
-The good news is:
+The good news are:
 With the right settings, we were never experiencing issues again. 
 
 For the case that such a trap of ?temp-pages would occur again in the future, we implemented a filter for urls.
