@@ -1,10 +1,10 @@
 # I am a developer
 
 Hey there!
-Likewise as the [user](user), you should get the project running at first:
+Likewise as the [user](I am a user), you should get the project running at first:
 Therefore we offer you two guides:
 
- * [Advanced but short](basic_setup)
+ * [Advanced but short](Basic Setup)
  * [Not so advanced and detailed](Setup)
 
 ## Table of contents
@@ -17,21 +17,21 @@ Therefore we offer you two guides:
 
   * Other sites
     * [Home](Home)
-    * [Basic setup](basic_setup)
+    * [Basic setup](Basic Setup)
     * [Detailed setup](Setup)
     * [Configuration](Configuration)
-    * [Database system](database_system)
-    * [IDE](ide)    
+    * [Database system](Database System)
+    * [IDE](IDE)    
     * [Heuristics](project_files/newscrawler_helper_classes_heuristics)
     * [Logging](Logging)
     * [Output](Output)
     * [Spiders](Spiders)
     * [Testing](Testing)
-    * [Thinking process](Thinking_process)
+    * [Thinking process](Thinking Process)
     * [Troubleshooting](troubleshooting)
     * [Demo Crawls](Demo Crawls)
     * [Bottlenecks](Bottlenecks)
-    * [Anti-crawling Issues](anti-crawling-issues)
+    * [Anti-crawling Issues](Anti-crawling Issues)
 
 ## Configuration
 
@@ -78,7 +78,7 @@ For further documentation, read the [[Heuristics]-Section of the Configuration p
 
 Sites that passed the heuristics (from now on called articles) are passed to pipelines. Disabling, enabling and the order of pipelines can be set in in the `[Scrapy]`-section of the `newscrawler.cfg`.
 
-In pipelines, articles can be edited, extracted or (the only thing implemented right now) meta-data can be inserted in the [Database](database_system) and the files on the local storage.
+In pipelines, articles can be edited, extracted or (the only thing implemented right now) meta-data can be inserted in the [Database](Database System) and the files on the local storage.
 
 ## Files
 
@@ -86,7 +86,7 @@ Our file structure has a simple file-hierarchy.
 Classes should only rely on classes which are stored in the same or child-directories (due to the lack of time, we were not able to achieve that in all classes).
 
  * `.gitignore`
- * [`init-db.sql`](database_system) (Basic DB setup file)
+ * [`init-db.sql`](Database System) (Basic DB setup file)
  * `initial.py` (the initial starting-script)
  * [`input_data.hjson`](Configuration#input_datahjson) (the input file containing the crawling-urls)
  * [`newscrawler.cfg`](Configuration#user-content-newscrawlercfg) (e.g. MySQL & file-path configuration)

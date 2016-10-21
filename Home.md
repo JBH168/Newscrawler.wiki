@@ -2,7 +2,7 @@
 
 Hey there! Who are you?
 
-| [I am a developer *(I want to edit the source)*](developer) | [I am a user *(I want to get the tool running)*](user)  |
+| [I am a developer *(I want to edit the source)*](I am a developer) | [I am a user *(I want to get the tool running)*](I am a user)  |
 |:-:|:-:|
 |   |   |
 
@@ -22,4 +22,4 @@ Right now Scrapy is in a Python 3-beta. This program can run with Python 2.7 or 
 
 The main problem with Python 3 is the new string handling. Strings can be byte strings and normal strings.
 
-[TypeError Troubleshooting](troubleshooting)
+[TypeError Troubleshooting](Troubleshooting)

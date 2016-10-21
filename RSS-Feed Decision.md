@@ -1,4 +1,4 @@
-# Decision process for RSS Crawler #
+# Decision process for RSS Crawler
 
 We couldn't imagine that the existing News Crawlers (e. g. Google News) download all the news pages including all their subpages (that are articles) each and every time - it would take way too much time. So we wanted to find out whether they have a strategy to skip some pages.
 
@@ -7,12 +7,3 @@ By searching different documentations of existing News Crawlers (from Google New
 So, we decided to try this approach also... and it works :)
 
 For more information about our RSS Crawler see [here](project_files/rss_crawler).
-
-
-
-
-
-
-
-
-

@@ -3,7 +3,7 @@
 This page describes what a crawler puts out.
 
 This contains just the needed Information for further article-extraction.
-For further information on the Database-Structure see [Database System](database_system).
+For further information on the Database-Structure see [Database System](Database System).
 
 So basically all you need is the `CurrentVersion`-Table of the Database and the HTML-files on your disk.
 
