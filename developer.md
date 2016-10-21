@@ -88,8 +88,8 @@ Classes should only rely on classes which are stored in the same or child-direct
  * `.gitignore`
  * [`init-db.sql`](database_system) (Basic DB setup file)
  * `initial.py` (the initial starting-script)
- * [`input_data.hjson`](Configuration#markdown-header-input_datahjson) (the input file containing the crawling-urls)
- * [`newscrawler.cfg`](Configuration#markdown-header-newscrawlercfg) (e.g. MySQL & file-path configuration)
+ * [`input_data.hjson`](Configuration#input_datahjson) (the input file containing the crawling-urls)
+ * [`newscrawler.cfg`](Configuration#user-content-newscrawlercfg) (e.g. MySQL & file-path configuration)
  * `README.md`
  * `requirements.txt` (simple Python requirements.txt)
  * `single_crawler.py` (A single crawler-manager)
