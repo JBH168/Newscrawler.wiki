@@ -4,8 +4,8 @@ Hey there!
 Likewise as the [user](I am a user), you should get the project running at first:
 Therefore we offer you two guides:
 
- * [Advanced but short](Basic Setup)
- * [Not so advanced and detailed](Setup)
+ * [Advanced but short](Setup - Basic)
+ * [Not so advanced and detailed](Setup - Basic)
 
 ## Table of contents
 
@@ -17,12 +17,12 @@ Therefore we offer you two guides:
 
   * Other sites
     * [Home](Home)
-    * [Basic setup](Basic Setup)
-    * [Detailed setup](Setup)
+    * [Basic setup](Setup - Basic)
+    * [Detailed setup](Setup - Basic)
     * [Configuration](Configuration)
     * [Database system](Database System)
     * [IDE](IDE)    
-    * [Heuristics](project_files/newscrawler_helper_classes_heuristics)
+    * [Heuristics](project_files/Heuristics)
     * [Logging](Logging)
     * [Output](Output)
     * [Spiders](Spiders)
@@ -70,7 +70,7 @@ Heuristics can be enabled and disabled per site, also how heuristics work can be
 
 Heuristics must return a boolean, a string, an int or a float.
 For each heuristic a value can be set, that must be matched.
-More background information about the heuristics can be found [here](project_files/newscrawler_helper_classes_heuristics).
+More background information about the heuristics can be found [here](project_files/Heuristics).
 
 For further documentation, read the [[Heuristics]-Section of the Configuration page](Configuration#markdown-header-heuristics-section).
 
@@ -97,7 +97,7 @@ Classes should only rely on classes which are stored in the same or child-direct
  * `newscrawler/`
 
     * `__init__.py` (*empty* \[1\])
-    * [`config.py`](project_files/newscrawler_config) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
+    * [`config.py`](project_files/Configuration - File) (Reading and parsing the config files (normally *input\_data.json* and *newscrawler.cfg*))
     * `helper.py` (Helper class, containing objects of classes in helper\_classes\/ for passing to the crawler-spiders)
     * `crawler/` (containing mostly basic crawler-logic and scrapy-functionality)
 
@@ -116,7 +116,7 @@ Classes should only rely on classes which are stored in the same or child-direct
     * `helper_classes/`
 
         * `__init__.py` (*empty* \[1\])
-        * [`heuristics.py`](project_files/newscrawler_helper_classes_heuristics) (article-recognisation heuristics)
+        * [`heuristics.py`](project_files/Heuristics) (article-recognisation heuristics)
         * `parse_crawler.py` (helper class for the crawlers parse-method)
         * `savepath_parser.py` (helper-class for saving files)
         * `url_extractor.py` (URL-Extraction-helper)

@@ -4,8 +4,8 @@ Hey there.
 
 First of all you should get the project running. Therefore read one of the following guides:
 
- * [Advanced but short](Basic Setup)
- * [Not so advanced and detailed](Setup)
+ * [Advanced but short](Setup - Basic)
+ * [Not so advanced and detailed](Setup - Basic)
 
 After you've done that, you can read more about the configuration, use cases etc. below.
 
@@ -21,8 +21,8 @@ After you've done that, you can read more about the configuration, use cases etc
   * Other sites
 
     * [Home](Home)
-    * [Basic setup](Basic Setup)
-    * [Detailed setup](Setup)
+    * [Basic setup](Setup - Basic)
+    * [Detailed setup](Setup - Basic)
     * [Configuration](Configuration)
     * [Database system](Database System)
     * [IDE](IDE)
