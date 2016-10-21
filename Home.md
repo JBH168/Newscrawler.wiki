@@ -1,4 +1,4 @@
-# CColon-Webcrawler
+# Newscrawler
 
 Hey there! Who are you?
 
@@ -8,7 +8,7 @@ Hey there! Who are you?
 
 ## About the project
 
-CColon Webcrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
+CColon Newscrawler is a software developed by the CColon-team in the context of the lecture "Softwareprojekt" by the University of Konstanz in the summer term 2016.
 
 Its goal is to download news-articles (and only news-articles) of multiple sites.
 
