@@ -10,10 +10,10 @@ Therefore we offer you two guides:
 ## Table of contents
 
   * This site:
-    * [Configuration](#markdown-header-configuration)
-    * [Program flow](#markdown-header-program-flow)
-    * [Files](#markdown-header-files)
-    * [Classes](#markdown-header-classes)
+    * [Configuration](#user-content-configuration)
+    * [Program flow](#user-content-program-flow)
+    * [Files](#user-content-files)
+    * [Classes](#user-content-classes)
 
   * Other sites
     * [Home](Home)

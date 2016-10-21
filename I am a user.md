@@ -13,10 +13,10 @@ After you've done that, you can read more about the configuration, use cases etc
 
   * This site
 
-    * [Advanced Settings](#markdown-header-advanced-settings)
-    * [Use Cases](#markdown-header-use-cases)
-    * [Where is my meta-data?](#markdown-header-where-is-my-meta-data)
-    * [Developer?](#markdown-header-developer)
+    * [Advanced Settings](#advanced-settings)
+    * [Use Cases](#use-cases)
+    * [Where is my meta-data?](#where-is-my-meta-data)
+    * [Developer?](#developer)
 
   * Other sites
 
