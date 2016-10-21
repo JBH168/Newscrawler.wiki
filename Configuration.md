@@ -89,7 +89,7 @@ For further information check the documentation of the `input_data.hjson` below 
 The default crawler to be used.
 Possibilities: RecursiveCrawler, RecursiveSitemapCrawler, RssCrawler, SitemapCrawler
 
-[Explained here](https://bitbucket.org/sciplore/ccolon_newscrawler/wiki/Spiders)
+[Explained here](Spiders)
 
 Default: `default = SitemapCrawler`
 
@@ -100,7 +100,7 @@ All crawlers offering a checking first check if they work on the specified site.
 
 This variable defines the fallbacks for the crawler in a dict. The key is the failing crawler and the value is the fallback-crawler.
 
-Default: 
+Default:
 
 ```
 fallbacks = {

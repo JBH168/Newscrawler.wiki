@@ -20,7 +20,7 @@ Dependencies:
 After installing these dependencies:
 
 ```
-$ git clone https://bitbucket.org/sciplore/ccolon_newscrawler.git
+$ git clone https://github.com/JBH168/ccolon_newscrawler.git
 $ cd ccolon_newscrawler/newscrawler
 ```
 

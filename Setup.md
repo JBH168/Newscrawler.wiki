@@ -53,8 +53,6 @@ $ apt-get install python-mysql.connector
 
  * [Git Website](https://git-scm.com/)
 
-Right now the newscrawler is only hosted on bitbucket, a website for git-versioning.
-
 ```sh
 $ apt-get install git
 ```
@@ -107,10 +105,8 @@ Now switch to the directory where you want to install the newscrawler.
 Another directory `ccolon_newscrawler` will be created in this directory.
 
 ```sh
-$ git clone https://bitbucket.org/sciplore/ccolon_newscrawler.git
+$ git clone https://github.com/JBH168/ccolon_newscrawler
 ```
-
-Now enter your bitbucket credentials in order to download the newscrawler.
 
 ## 7. Starting and configuring the database
 
