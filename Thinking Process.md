@@ -17,7 +17,7 @@ We decided to use scrapy as our crawling framework, because it fits the project'
 
 ## Second decision: Heuristics for detection of articles
 For the recent state and the background see:
-[Heuristics](project_files/Heuristics)
+[Heuristics](Heuristics)
 
 ## Third decision: Output system
 
@@ -74,4 +74,4 @@ By searching different documentations of existing News Crawlers (from Google New
 
 So, we decided to try this approach also... and it works :)
 
-For more information about our RSS Crawler see [here](project_files/rss_crawler).
+For more information about our RSS Crawler see [here](RSS-Crawler).

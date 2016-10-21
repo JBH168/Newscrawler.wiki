@@ -154,7 +154,7 @@ Default: `sitemap_allow_subdomains = True`
 
 ### `[Heuristics]`-Section
 
-This section provides the default-settings on [heuristics](project_files/Heuristics) and how they should be used.
+This section provides the default-settings on [heuristics](Heuristics) and how they should be used.
 These settings are often overwritten per site in `input_data.hjson`.
 
 #### `enabled_heuristics` (dict, containing mixed types)

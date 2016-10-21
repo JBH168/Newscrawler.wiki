@@ -1,7 +1,7 @@
 # Basic setup
 
 This is a basic setup, made for people who know what they do (and know all the terms used here).
-If you don't know what you do or this setup is not detailed enough, check out this one [here](Setup - Basic).
+If you don't know what you do or this setup is not detailed enough, check out this one [here](Basic-Setup).
 
 ## Basic setup & dependencies
 

@@ -6,4 +6,4 @@ By searching different documentations of existing News Crawlers (from Google New
 
 So, we decided to try this approach also... and it works :)
 
-For more information about our RSS Crawler see [here](project_files/rss_crawler).
+For more information about our RSS Crawler see [here](RSS-Crawler).

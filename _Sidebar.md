@@ -3,18 +3,18 @@
 
 # Setup
 
- * [Basic](Setup - Basic)
- * [Advanced](Setup - Advanced)
+ * [Basic](Basic-Setup)
+ * [Advanced](Advanced-Setup)
  * [Configuration](Configuration)
 
 # Crawlers / Spiders
 
  * [General](Spiders)
- * [Download-Crawler](project_files/Crawler - Download)
- * [Recursive Crawler](project_files/Crawler - Recursive)
- * [Recursive-Sitemap-Crawler](project_files/Crawler - Recursive sitemap)
- * [RSS-Crawler](project_files/Crawler - RSS)
- * [Sitemap-Crawler](project_files/Crawler - RSS)
+ * [Download-Crawler](Download-Crawler)
+ * [Recursive Crawler](Recursive-Crawler)
+ * [Recursive-Sitemap-Crawler](Recursive-Sitemap-Crawler)
+ * [RSS-Crawler](RSS-Crawler)
+ * [Sitemap-Crawler](Sitemap-Crawler)
 
 # System design
 
@@ -22,7 +22,7 @@
  * [Logging](Logging)
  * [Output](Output)
  * [Troubleshooting](Troubleshooting)
-[Use-cases](Use-cases)
+ * [Use-cases](Use-cases)
 
 # Further Documentation
 
