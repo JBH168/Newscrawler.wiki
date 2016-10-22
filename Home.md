@@ -14,7 +14,7 @@ The team consisted of Claudio Spener, Franziska Schlor, Jonathan Hassler and Mor
 
 Its goal is to download the HTML-source of news-articles on multiple sites given by multiple URLs. In this context, a news-article is a collection of multiple articles (as for example on most index pages).
 
-It relies heavily under [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
+It relies heavily on [Scrapy 1.1](http://doc.scrapy.org/en/1.1/).
 
 ## Python Version
 
