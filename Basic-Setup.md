@@ -20,8 +20,8 @@ Dependencies:
 After installing these dependencies:
 
 ```
-$ git clone https://github.com/JBH168/ccolon_newscrawler.git
-$ cd ccolon_newscrawler/newscrawler
+$ git clone https://github.com/JBH168/Newscrawler.git
+$ cd Newscrawler/newscrawler
 ```
 
 Now the database and the tables have to be added.
