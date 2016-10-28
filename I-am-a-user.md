@@ -2,12 +2,12 @@
 
 Hey there.
 
-First of all you should get the project running. Therefore read one of the following guides:
+First of all, you should get the project running. Therefore, read one of the following guides:
 
  * [Advanced but short](Basic-Setup)
  * [Not so advanced and detailed](Basic-Setup)
 
-After you've done that, you can read more about the configuration, use cases etc. below.
+After you've done that, you can read more about the configuration, use cases, etc. below.
 
 ## Table of contents
 
@@ -37,19 +37,19 @@ After you've done that, you can read more about the configuration, use cases etc
 ## Advanced Settings
 
 Until now you were running on the default configuration of the newscrawler.
-You should already receive decent results on crawling the pages.
+You should already receive decent results from crawling the pages.
 For advanced settings, the following things are important for you:
 
  * [Configuration](Configuration): This contains how to configure the newscrawler.cfg **and** input_data.json
- * [Spiders](Spiders): For crawling, so called spiders are used. You can set for every site a spider-type. But you should know, what which spider does.
+ * [Spiders](Spiders): For crawling, so called spiders are used. You can set a spider-type for every site. But you should know what which spider does.
 
 ## Use Cases ##
 
-The two most common use cases, starting an initial crawl and extend it with new articles, are explained [in this article](Use-cases).
+The two most common use cases, starting an initial crawl and extending it with new articles, are explained [in this article](Use-cases).
 
 ## Where is my meta-data?
 
-Your meta-data is saved in a MySQL-database, set in the config.
+Your meta-data is saved in a MySQL-database, which is defined in the config.
 It is saved using the structure explained [here](Database System).
 For accessing the data directly, you should use a MySQL-application like [dbeaver](http://dbeaver.jkiss.org/download/) using the same credentials as set in the newscrawler.cfg.
 
