@@ -2,12 +2,12 @@
 
 ## Preamble
 
-First of all this walkthrough is only tested on linux-systems.
-It may not work in the same way for each linux-distribution.
+First of all, this walk-through has only been tested on Linux-systems.
+It may not work in the same way for each Linux-distribution.
 
-Some packages installed here may have other (but similar) names on other distributions. All-in-all, the setup should be very similar on all linux-based systems.
+Some packages installed here may have other (but similar) names on other distributions. All-in-all, the setup should be very similar on all Linux-based systems.
 
-The setup-process should also be very similar for Windows or Mac-systems as well, but when installing dependencies, these must be installed manually.
+The setup-process should also be very similar for Windows and Mac-systems as well, but when installing dependencies these must be installed manually.
 A link to the site will be provided.
 
 All commands executed here are meant to be executed on an Ubuntu-system.
@@ -15,7 +15,7 @@ So for example all `apt-get`-commands must be replaced with the correct command 
 
 For some commands `sudo` may be required.
 
-If both versions of Python (Version 2 and Version 3) are installed, pay attention on always invoking the correct command for python 2 or python 3, depending on the version you want to run the tool with.
+If both versions of Python (Version 2 and Version 3) are installed, pay attention to always invoking the correct command for python 2 or python 3, depending on the version you want to run the tool with.
 For example on Ubuntu it is `python` and `pip` but on Arch it is `python2` and `pip2`. Here, always `python` and `pip` will be used.
 
 ## 1. Installing Python 2.7.8
@@ -41,7 +41,7 @@ $ apt-get install python-pip
  * [MySQL-Connector-Website](https://dev.mysql.com/downloads/connector/python/)
  * [Installation (not using a package-manager)](https://dev.mysql.com/doc/connector-python/en/connector-python-installation-binary.html)
 
-Because the newscrawler saves some meta-data about the filestructure and the files itself in a database, the MySQL-Connector is required.
+Because the newscrawler saves some meta-data about the file-structure and the files itself in a database, the MySQL-Connector is required.
 
 Most distributions offer packages of the MySQL-Connector in their package manager, otherwise the package can be installed by using pip (not recommended, if the package-manager offers a package. Command: `pip install mysql-connector-python`):
 
@@ -60,13 +60,13 @@ $ apt-get install git
 ## 4. Installing MariaDB
 
 MariaDB is an open-source implementation of the MySQL-Database-Managment-System.
-So here only an installation of MariaDB will be explained.
+Here, only an installation of MariaDB will be explained.
 
  * [MariaDB Website](https://mariadb.org/)
  * [MySQL Server Website](https://dev.mysql.com/downloads/mysql/)
 
 For installing MariaDB on Mac and Windows-systems [XAMPP](https://www.apachefriends.org/de/index.html) is recommended.
-For installing MariaDB on linux execute:
+For installing MariaDB on Linux execute:
 
 ```sh
 $ apt-get install mariadb-server
@@ -117,8 +117,8 @@ $ systemctl status mysql
 ```
 _(on some distributions it may be called_ `mysqld` _or_ `mysql-server`_, and your system needs to support and have systemd installed)_
 
-Now there should be written `Active: active (runniing)` somewhere.
-If there is written `Loaded: not-found (Reason: No such file or directory)` somewhere, you neede to use `mysqld` or `mysql-server` instead.
+Now there should be written `Active: active (running)` somewhere.
+If there is written `Loaded: not-found (Reason: No such file or directory)` somewhere, you need to use `mysqld` or `mysql-server` instead.
 If there is written `Active: inactive (dead)` just start the server by invoking
 
 ```sh
@@ -132,7 +132,7 @@ $ mysql -u root -p <root-password>
 ```
 
 Now a mysql-command-prompt should open.
-Now create a new user, called `ccolon` (can be changed, but keep in mind you changed it as the user is needed in other steps as well) with password `<ccolon-password>` (of course you should not use this password, chose one yourself ;-) ):
+Now create a new user, called `ccolon` (can be changed, but keep in mind you changed it as the user is needed in other steps as well) with password `<ccolon-password>` (of course you should not use this password, choose one yourself ;-) ):
 
 ```
 MariaDB [(none)]> CREATE USER 'ccolon'@'localhost' IDENTIFIED BY '<ccolon-password>';
@@ -145,7 +145,7 @@ Give the user the needed privileges (unlimited queries per hour, etc):
 MariaDB [(none)]> GRANT USAGE ON *.* TO 'ccolon'@'localhost' IDENTIFIED BY '<ccolon-password>' REQUIRE NONE WITH MAX_QUERIES_PER_HOUR 0 MAX_CONNECTIONS_PER_HOUR 0 MAX_UPDATES_PER_HOUR 0 MAX_USER_CONNECTIONS 0;
 ```
 
-Add a database `newscrawler` (of course you can change another one as well) for the user:
+Add a database `newscrawler` (of course you can use a different name as well) for the user:
 
 ```
 MariaDB [(none)]> CREATE DATABASE IF NOT EXISTS `newscrawler`;
@@ -179,7 +179,7 @@ $ mysql -u ccolon --password=<ccolon-password> -D newscrawler < ./init-db.sql
 
 Now the database-scheme was imported and the database-connection-information must be set in the config.
 
-Therefore open `./newscrawler.cfg` with any file editor and set in the `[Database]`-Section following settings (leave the other settings as they are):
+Therefore, open `./newscrawler.cfg` with any file editor and set in the `[Database]`-Section following settings (leave the other settings as they are):
 
 ```cfg
 host = localhost
@@ -249,4 +249,4 @@ Else it will terminate after all crawlers finished.
 For terminating the crawler, press `CTRL-C` __once__ or send just `SIGINT`.
 The crawler will need some time to gracefully shut down.
 
-Try to avoid ungraceful shutdowns or pressing `CTRL-C` twice.
+Try to avoid ungraceful shutdowns (e.g. pressing `CTRL-C` twice).
