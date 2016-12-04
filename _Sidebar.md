@@ -26,7 +26,7 @@
 
 # Further Documentation
 
- * [Anti-crawling Issues](Anti-crawling-Iusses)
+ * [Anti-crawling Issues](Anti-crawling-Issues)
  * [Bottlenecks](Bottlenecks)
  * [Demo Crawls](Demo Crawls)
  * [IDE](IDE)
